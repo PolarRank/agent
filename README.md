@@ -1,5 +1,6 @@
 # Polar Rank MCP server
 
+[![Polar Rank MCP server on Glama](https://glama.ai/mcp/servers/PolarRank/agent/badge)](https://glama.ai/mcp/servers/PolarRank/agent)
 [![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=polarrank&config=%7B%22url%22%3A%22https%3A//polarrank.ai/api/mcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
 
 Your buyers ask ChatGPT, Gemini and Perplexity who to use, and the answer names a competitor. Nothing in your analytics shows it. You only see the deals that never arrive.
@@ -9,6 +10,10 @@ With Polar Rank in your agent, you see every buyer question you lose, who gets n
 - Hosted server (OAuth): `https://polarrank.ai/api/mcp`
 - Local stdio server (API key): [`mcp-server/`](mcp-server) in this repo
 - Product: [polarrank.ai](https://polarrank.ai) · MCP docs: [polarrank.ai/mcp](https://polarrank.ai/mcp)
+
+## Try it on Glama
+
+The [Polar Rank listing on Glama](https://glama.ai/mcp/servers/PolarRank/agent) lets you browse the server's tools, check its quality score and test it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before you install anything.
 
 ## Connect the hosted server
 
