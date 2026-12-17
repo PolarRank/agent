@@ -2,7 +2,7 @@
 name: polarrank
 description: Use Polar Rank from an agent to find out whether ChatGPT, Gemini and Perplexity recommend a website, who they name instead and which pages they cite, then plan keywords, have Polar Rank write articles, approve them and publish them to WordPress, Shopify, Webflow, Framer, Next.js or GitHub. Use when the user asks whether AI assistants recommend their business, why a competitor gets named, to track AI visibility or LLM share of voice, to write or publish SEO articles with Polar Rank, or to report AI visibility to an agency client.
 metadata:
-  last-updated: 2026-12-17
+  last-updated: "2026-12-17"
   homepage: https://polarrank.ai/mcp
 ---
 

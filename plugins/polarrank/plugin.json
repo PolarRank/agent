@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "polarrank",
+  "version": "1.0.0",
+  "description": "See if ChatGPT, Gemini and Perplexity name your site, then publish the articles that get you named.",
+  "author": {
+    "name": "Polar Rank",
+    "email": "antoine@polarrank.ai",
+    "url": "https://polarrank.ai"
+  },
+  "homepage": "https://github.com/PolarRank/agent/tree/master/plugins/polarrank",
+  "repository": "https://github.com/PolarRank/agent",
+  "license": "MIT",
+  "keywords": [
+    "polarrank",
+    "mcp",
+    "seo",
+    "ai-seo",
+    "geo",
+    "aeo",
+    "chatgpt",
+    "llm-visibility"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "polarrank": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}
