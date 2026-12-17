@@ -1,0 +1,120 @@
+:root {
+    color-scheme: light dark;
+    --pr-fg: #1d1f25;
+    --pr-muted: #616670;
+    --pr-border: #e0e2e6;
+    --pr-card: #ffffff;
+    --pr-bg: #f7f7f8;
+    --pr-accent: #2d7ff9;
+    --pr-accent-fg: #ffffff;
+    --pr-error: #c52b2b;
+    --pr-success: #157a3c;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --pr-fg: #eceef1;
+        --pr-muted: #a4a9b2;
+        --pr-border: #3a3d44;
+        --pr-card: #24262b;
+        --pr-bg: #1b1c20;
+        --pr-error: #f07575;
+        --pr-success: #5dd38c;
+    }
+}
+body {
+    margin: 0;
+    background: var(--pr-bg);
+    color: var(--pr-fg);
+    font-family: -apple-system, system-ui, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+        sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+}
+.pr-page {
+    box-sizing: border-box;
+    max-width: 560px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.pr-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+}
+.pr-subtitle {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+}
+.pr-text,
+.pr-note,
+.pr-error,
+.pr-success {
+    margin: 0;
+}
+.pr-note {
+    color: var(--pr-muted);
+}
+.pr-error {
+    color: var(--pr-error);
+}
+.pr-success {
+    color: var(--pr-success);
+}
+.pr-card {
+    background: var(--pr-card);
+    border: 1px solid var(--pr-border);
+    border-radius: 6px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.pr-label {
+    font-weight: 600;
+    margin-bottom: -6px;
+}
+.pr-input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 7px 9px;
+    border: 1px solid var(--pr-border);
+    border-radius: 4px;
+    background: var(--pr-card);
+    color: var(--pr-fg);
+    font: inherit;
+}
+.pr-input:focus,
+.pr-button:focus-visible {
+    outline: 2px solid var(--pr-accent);
+    outline-offset: 1px;
+}
+.pr-row {
+    display: flex;
+    gap: 8px;
+}
+.pr-button {
+    align-self: flex-start;
+    padding: 7px 14px;
+    border: 1px solid var(--pr-border);
+    border-radius: 4px;
+    background: var(--pr-card);
+    color: var(--pr-fg);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.pr-primary {
+    background: var(--pr-accent);
+    border-color: var(--pr-accent);
+    color: var(--pr-accent-fg);
+}
+.pr-button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+a {
+    color: var(--pr-accent);
+}
