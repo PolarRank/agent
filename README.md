@@ -104,6 +104,8 @@ Or with Docker: `docker build -t polarrank-mcp . && docker run -i --rm -e POLARR
 | [`integrations/linear/`](integrations/linear) | Linear: an issue for each article to review and each question AI gives to a competitor (OAuth app in polarrank.ai) | Linear Integration Directory |
 | [`integrations/asana/`](integrations/asana) | Asana: a task for each article to review and each question AI gives to a competitor (OAuth app in polarrank.ai) | Asana App Directory |
 | [`integrations/make/`](integrations/make) | Make custom app: Watch published articles, Generate/Get/Approve/Publish an article, Add keywords, Save knowledge, Make an API call | Make: Polar Rank app |
+| [`integrations/canva/`](integrations/canva) | Canva app: lists a website's published articles and adds title, description, stats and cover image to the design (Polar Rank OAuth) | Canva Apps Marketplace: Polar Rank |
+| [`integrations/airtable/`](integrations/airtable) | Airtable extension: syncs a website's keywords and articles into two tables, sends keywords from any column | Airtable Marketplace: Polar Rank |
 
 All of them call the [Polar Rank REST API](openapi.json) with an API key from [polarrank.ai/app/settings](https://polarrank.ai/app/settings).
 

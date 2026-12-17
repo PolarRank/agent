@@ -1,0 +1,196 @@
+{
+ "note": "Real data from Polar Rank's own website (polarrank.ai), exported from the Polar Rank API on 2026-12-17 for screenshots.",
+ "site": {
+  "id": "4ed43ec4-12fe-4bf0-94c7-a0e95cc5d268",
+  "name": "Polar Rank",
+  "url": "https://polarrank.ai"
+ },
+ "articles": [
+  {
+   "id": "3a8b60af-51ef-4901-861d-4b584ab6efe0",
+   "keyword": "keyword research for buyer intent",
+   "title": "How to Do Keyword Research for Buyer Intent: 6 Steps",
+   "status": "published",
+   "meta_description": "Learn keyword research for buyer intent in 6 steps: find the phrases buyers type before they choose, score them, and track AI answers that name you.",
+   "word_count": 2411,
+   "cover_image_url": "https://polarrank.ai/media/e785dbe7-501e-4e42-beba-8e9d23c25c11",
+   "scheduled_for": "2026-12-23T09:00:00.000Z",
+   "published_at": "2026-12-16T02:23:46.538Z",
+   "created_at": "2026-12-16T00:00:49.656Z",
+   "slug": "keyword-research-for-buyer-intent"
+  },
+  {
+   "id": "b70efc58-7dd4-4c26-997e-f75757aa720f",
+   "keyword": "how to get best results from chatgpt for seo",
+   "title": "How to Get Best Results from ChatGPT for SEO: 7 Steps",
+   "status": "published",
+   "meta_description": "Learn how to get best results from ChatGPT for SEO with 7 steps: prompts, buyer questions, content, links, and tracking AI mentions. Start today.",
+   "word_count": 2887,
+   "cover_image_url": "https://polarrank.ai/media/9e421b8e-b59a-41b2-9d5e-ea573840683e",
+   "scheduled_for": "2026-12-22T09:00:00.000Z",
+   "published_at": "2026-12-16T02:23:46.011Z",
+   "created_at": "2026-12-15T00:00:48.035Z",
+   "slug": "how-to-get-best-results-from-chatgpt-for-seo"
+  },
+  {
+   "id": "e48f9ec4-a46f-421d-bc11-7da9baf94280",
+   "keyword": "building link tips",
+   "title": "Building Link Tips: 7 Resources That Actually Work",
+   "status": "published",
+   "meta_description": "Building link tips from real tools, templates, and communities. Learn how to earn quality backlinks, track AI mentions, and grow your search visibility.",
+   "word_count": 2401,
+   "cover_image_url": "https://polarrank.ai/media/7598d2f0-bee5-45ea-9501-2e3537b1179a",
+   "scheduled_for": "2026-12-21T09:00:00.000Z",
+   "published_at": "2026-12-16T02:23:45.489Z",
+   "created_at": "2026-12-14T00:00:48.467Z",
+   "slug": "building-link-tips"
+  },
+  {
+   "id": "3ed4021a-df08-45c7-9337-5ebb4dee4231",
+   "keyword": "best seo companies for small business in usa",
+   "title": "Best SEO Companies for Small Business in the USA: 7 Picks Compared",
+   "status": "published",
+   "meta_description": "Comparing the best SEO companies for small business in the USA: pricing models, what each does, who it suits, and how to check AI answers name you.",
+   "word_count": 2701,
+   "cover_image_url": "https://polarrank.ai/media/ff4247b6-8080-41d5-afec-b27ff35be319",
+   "scheduled_for": "2026-12-20T09:00:00.000Z",
+   "published_at": "2026-12-16T02:23:44.845Z",
+   "created_at": "2026-12-13T00:00:48.135Z",
+   "slug": "best-seo-companies-small-business-usa"
+  },
+  {
+   "id": "32c98e00-6605-4867-97ae-0042a1b24548",
+   "keyword": "what is ai mode",
+   "title": "What Is AI Mode? How Your Business Gets Named in AI Answers",
+   "status": "published",
+   "meta_description": "What is AI Mode? Learn how Google's conversational AI search picks brands, why it matters for your business, and the steps to get named in AI answers.",
+   "word_count": 2789,
+   "cover_image_url": "https://polarrank.ai/media/21451901-3d33-42cd-b48a-d25f207059d6",
+   "scheduled_for": "2026-12-18T09:00:00.000Z",
+   "published_at": "2026-12-16T02:23:43.929Z",
+   "created_at": "2026-12-11T00:00:47.923Z",
+   "slug": "what-is-ai-mode"
+  },
+  {
+   "id": "a5f88fb6-8aa0-4e3f-ae65-c92565b2cac4",
+   "keyword": "how to improve local seo for small businesses",
+   "title": "How to Improve Local SEO for Small Businesses: 6 Steps",
+   "status": "published",
+   "meta_description": "How to improve local SEO for small businesses: 6 steps to win the map pack, get named by AI assistants, and turn calls into booked jobs you can track.",
+   "word_count": 2558,
+   "cover_image_url": "https://polarrank.ai/media/b78f81a3-1945-4a56-8d9d-fbc8a1a6b9a7",
+   "scheduled_for": "2026-12-17T09:00:00.000Z",
+   "published_at": "2026-12-16T02:23:43.365Z",
+   "created_at": "2026-12-10T00:00:49.914Z",
+   "slug": "how-to-improve-local-seo-for-small-businesses"
+  },
+  {
+   "id": "673721f5-29df-4418-9930-e80632b01fc9",
+   "keyword": "answer engine optimization vs SEO for ecommerce",
+   "title": "AEO vs SEO for Your Store: What Gets You Orders",
+   "status": "published",
+   "meta_description": "AEO vs SEO for ecommerce: what actually gets your products named by ChatGPT and ranked on Google, plus a 5-minute scorecard and a weekly routine that works.",
+   "word_count": 2662,
+   "cover_image_url": "https://polarrank.ai/media/dd115a87-2366-4154-9248-9aed4f8f35c9",
+   "scheduled_for": "2026-12-17T09:00:00.000Z",
+   "published_at": "2026-12-17T09:02:42.329Z",
+   "created_at": "2026-12-16T02:24:46.995Z",
+   "slug": "aeo-vs-seo-ecommerce"
+  },
+  {
+   "id": "aa6e2e45-d779-44bb-abcc-e66d1ae45f42",
+   "keyword": "SEO for small businesses",
+   "title": "SEO for Small Businesses: 7 Best Options Ranked",
+   "status": "published",
+   "meta_description": "Compare the best SEO for small businesses options, from DIY tools to done-for-you AI services, with pricing, pros, cons, and who each one suits.",
+   "word_count": 2478,
+   "cover_image_url": "https://polarrank.ai/media/b3b14d8f-0475-4b54-b856-6a49c45e02dc",
+   "scheduled_for": "2026-11-21T09:00:00.000Z",
+   "published_at": "2026-11-21T09:00:52.148Z",
+   "created_at": "2026-11-21T00:45:49.383Z",
+   "slug": "seo-for-small-businesses"
+  }
+ ],
+ "keywords": [
+  {
+   "id": "88a16dfc-b4f9-4daf-a597-de45584204e5",
+   "keyword": "keyword research for buyer intent",
+   "volume": 260,
+   "difficulty": 34,
+   "intent": "informational",
+   "status": "published",
+   "scheduled_for": "2026-12-23",
+   "article_id": "3a8b60af-51ef-4901-861d-4b584ab6efe0"
+  },
+  {
+   "id": "cd727a28-3b58-4645-9958-3897a6499c43",
+   "keyword": "how to get best results from chatgpt for seo",
+   "volume": 390,
+   "difficulty": 40,
+   "intent": "informational",
+   "status": "published",
+   "scheduled_for": "2026-12-22",
+   "article_id": "b70efc58-7dd4-4c26-997e-f75757aa720f"
+  },
+  {
+   "id": "e3a26f2f-0d03-4867-9473-0b046b49792f",
+   "keyword": "building link tips",
+   "volume": 170,
+   "difficulty": 16,
+   "intent": "informational",
+   "status": "published",
+   "scheduled_for": "2026-12-21",
+   "article_id": "e48f9ec4-a46f-421d-bc11-7da9baf94280"
+  },
+  {
+   "id": "77fcaf08-48f5-49b4-a008-73d0ba23aa17",
+   "keyword": "best seo companies for small business in usa",
+   "volume": 590,
+   "difficulty": 28,
+   "intent": "commercial",
+   "status": "published",
+   "scheduled_for": "2026-12-20",
+   "article_id": "3ed4021a-df08-45c7-9337-5ebb4dee4231"
+  },
+  {
+   "id": "570fa7e3-d111-4183-b403-230336e911b8",
+   "keyword": "what is ai mode",
+   "volume": 1900,
+   "difficulty": 55,
+   "intent": "informational",
+   "status": "published",
+   "scheduled_for": "2026-12-18",
+   "article_id": "32c98e00-6605-4867-97ae-0042a1b24548"
+  },
+  {
+   "id": "912d2cd5-0d12-4c8c-8c6c-4508d012eb07",
+   "keyword": "how to improve local seo for small businesses",
+   "volume": 880,
+   "difficulty": 10,
+   "intent": "informational",
+   "status": "published",
+   "scheduled_for": "2026-12-17",
+   "article_id": "a5f88fb6-8aa0-4e3f-ae65-c92565b2cac4"
+  },
+  {
+   "id": "3d211dfa-3d5d-4853-ad5e-bfd6a4d36154",
+   "keyword": "answer engine optimization vs SEO for ecommerce",
+   "volume": 160,
+   "difficulty": 24,
+   "intent": null,
+   "status": "published",
+   "scheduled_for": "2026-12-17",
+   "article_id": "673721f5-29df-4418-9930-e80632b01fc9"
+  },
+  {
+   "id": "d3b66c42-a7f9-482a-b49d-393b488dabc7",
+   "keyword": "SEO for small businesses",
+   "volume": 2900,
+   "difficulty": 38,
+   "intent": "commercial",
+   "status": "published",
+   "scheduled_for": "2026-11-21",
+   "article_id": "aa6e2e45-d779-44bb-abcc-e66d1ae45f42"
+  }
+ ]
+}
