@@ -40,6 +40,11 @@
 		"requires": { "env:emdash": ">=1.8.0" },
 		"artifacts": {
 			"icon": { "file": "./listing/icon.png" },
+			"screenshots": [
+				{ "file": "./listing/screenshots/1-settings.jpg", "lang": "en" },
+				{ "file": "./listing/screenshots/2-post-in-editor.jpg", "lang": "en" },
+				{ "file": "./listing/screenshots/3-post-live.jpg", "lang": "en" },
+			],
 		},
 	},
 }

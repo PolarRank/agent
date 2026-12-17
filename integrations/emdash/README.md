@@ -31,6 +31,7 @@ How each post is written:
 - **SEO:** SEO title and description are set when the collection has SEO enabled.
 - **Matching:** posts are found again by Polar Rank's article id, kept in the plugin's `articles` storage. A retried delivery therefore updates the same post instead of creating a duplicate.
 - **Drafts and slugs:** EmDash stages edits to a draft, slug included, and applies them when the post is published.
+- **Post URL:** the URL comes from the collection's URL pattern (Content Types → the collection → URL pattern, for example `/posts/{slug}`). Without a pattern, `url` is `null`, and Polar Rank can't check that the page is live.
 
 ## Listing
 
@@ -44,7 +45,7 @@ How each post is written:
 | Security | [`listing/security.md`](listing/security.md) |
 | Keywords (the registry has no categories) | seo, ai search, content, publishing, blog |
 | Icon | [`listing/icon.png`](listing/icon.png) (512×512, from polarrank.ai) |
-| Screenshots | `listing/screenshots/` (see below) |
+| Screenshots | [`listing/screenshots/`](listing/screenshots/): the settings page, a post Polar Rank sent in the EmDash editor, and the same post live. Taken headless from a real EmDash 1.8.0 Node site running this plugin under `@emdash-cms/sandbox-workerd`, after a signed `ping` and `upsert` |
 | Homepage | https://polarrank.ai |
 | Privacy | https://polarrank.ai/privacy |
 | Terms | https://polarrank.ai/terms |
