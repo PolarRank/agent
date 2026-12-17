@@ -23,7 +23,7 @@ Cursor Marketplace,https://cursor.com/marketplace/publish,,blocked,free,2026-12-
 Gemini CLI extensions,https://geminicli.com/extensions,,submitted-pending,free,2026-12-17,gemini-extension.json + topic gemini-cli-extension + release v1.0.0; gallery crawls GitHub
 Kiro Powers,https://kiro.dev,,submitted-pending,free,2026-12-17,Form submitted (thank-you page) as MCP server with repo and config; Add to Kiro badge in README
 mcp.so,https://mcp.so/submit,,paid-needs-approval,$39 one-time,2026-12-17,Remote Server tab; listing is paid
-Grok Bot Directory,https://grok.com/marketplace/submit-a-plugin,,blocked,free,2026-12-17,Form needs Antoine to attest he tested it locally and in the app and to accept the Publisher Terms
+Grok Bot Directory,https://grok.com/marketplace/submit-a-plugin,,blocked,free,2026-12-17,Form needs Antoine to attest it was tested locally and in the app and to accept the Publisher Terms
 Aldena,https://aldena.ai,,blocked,free,2026-12-17,Email-only submission to support@aldena.ai. Draft #1 in outreach-drafts.md; Antoine sends
 Grok Build Directory,https://grok-build.directory/plugins/new,,blocked,free,2026-12-17,"Antoine: sign in with X/GitHub/Google, submit repo PolarRank/agent (plugin.json, mcp.json, skill ready)"
 Rakazo,https://rakazo.com/plugins/submit/,,submitted-pending,free,2026-12-17,Repo submitted with antoine@polarrank.ai
@@ -50,7 +50,7 @@ Basecamp integrations,https://github.com/basecamp/bc-integrations,,blocked,free,
 Airtable Marketplace,https://airtable.com/marketplace,,blocked,free,2026-12-17,Needs an Airtable Blocks extension (not built) and Antoine's account
 Activepieces piece,https://github.com/activepieces/activepieces,https://github.com/activepieces/activepieces/pull/18451,submitted-pending,free,2026-12-17,Antoine must sign the CLA: https://cla-assistant.io/activepieces/activepieces?pullRequest=18451. Repo auto-closes unsolicited PRs: ask for keep-open label (draft #8)
 Figma Community,https://www.figma.com/community,,blocked,free,2026-12-17,Needs a Figma plugin (not built) and an account with 2FA
-Raycast Store,https://github.com/raycast/extensions,https://github.com/raycast/extensions/pull/35380,submitted-pending,free,2026-12-17,Lint fails on author: Antoine must give his Raycast username (raycast.com profile) and 3-6 screenshots
+Raycast Store,https://github.com/raycast/extensions,https://github.com/raycast/extensions/pull/35380,submitted-pending,free,2026-12-17,Lint fails on author: Antoine must give a Raycast username (raycast.com profile) and 3-6 screenshots
 Asana app directory,https://asana.com/apps,,blocked,free,2026-12-17,Needs an Asana app (not built) and developer account
 Canva app marketplace,https://www.canva.com/developers,,blocked,free,2026-12-17,Needs a Canva app (not built) and developer account
 Chrome Web Store,https://chrome.google.com/webstore/devconsole,,paid-needs-approval,$5 one-time developer fee,2026-12-17,Zip built by node scripts/build-extension.mjs (PR #269): build/extension/polarrank-chrome.zip
