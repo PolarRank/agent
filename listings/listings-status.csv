@@ -1,0 +1,72 @@
+spot,spot_url,listing_url,status,cost,date,notes
+Zapier integration,https://developer.zapier.com,,blocked,free,2026-12-17,"Built in PolarRank/agent integrations/zapier (zapier validate 28 checks pass, 12 tests pass). Antoine: zapier login, then zapier push from integrations/zapier, then request public listing in the Zapier developer platform"
+Vercel Connectors,https://vercel.com/connectors,,blocked,free,2026-12-17,Antoine: Vercel dashboard > Connectors > Create Connector with MCP URL https://polarrank.ai/api/mcp (OAuth)
+Claude Connectors Directory,https://claude.ai/admin-settings/directory/submissions/new,,paid-needs-approval,Claude Team plan ~$40/mo (2 seats) if not already owned,2026-12-17,"Submission only from a Team/Enterprise org admin. Everything else is ready: OAuth server, /.well-known/mcp.json, /mcp docs page (PR #267)"
+Official MCP Registry,https://registry.modelcontextprotocol.io,https://registry.modelcontextprotocol.io/v0/servers?search=ai.polarrank,live,free,2026-12-17,ai.polarrank/mcp 1.0.0 active; DNS TXT auth on polarrank.ai; key ~/.mcp-registry/polarrank.ai.pem. Bump version on any server.json change
+Glama (connector + server),https://glama.ai/mcp/connectors,https://glama.ai/mcp/connectors/ai.polarrank/mcp ; https://glama.ai/mcp/servers/PolarRank/agent,live,free,2026-12-17,"Both listed. Repo README carries the Glama badge. Antoine: sign in to Glama and claim the connector (send me the account email to serve /.well-known/glama.json), then OAuth-sign-in in its test profile so health shows green"
+Smithery,https://smithery.ai/new,,blocked,free,2026-12-17,"Antoine: sign in at smithery.ai/new (GitHub SSO), add remote URL https://polarrank.ai/api/mcp; I add the smithery-verification TXT record after"
+ClawHub,https://clawhub.ai,,blocked,free,2026-12-17,"Skill ready at skills/polarrank/SKILL.md. Antoine: npx clawhub login (browser), then clawhub skill publish skills/polarrank from PolarRank/agent"
+ChatGPT apps/plugins,https://platform.openai.com/apps,,blocked,free,2026-12-17,"Antoine: OpenAI identity verification, a review account, demo video; I ship /.well-known/openai-apps-challenge once the token exists"
+Cursor Directory,https://cursor.directory,,blocked,free,2026-12-17,cursor.directory now redirects to Grok Build Directory: same blocker as that row (sign-in with X/GitHub/Google)
+Composio toolkit,https://composio.dev,,blocked,free,2026-12-17,Partnership form only. Draft in listings/outreach-drafts.md #2; openapi.json ready in the repo. Antoine sends
+Manus plugin directory,https://manus.im/docs/integrations/connectors,,n/a,free,2026-12-17,Manus has no vendor submission path (curated connectors only). Curation request draft #6 in outreach-drafts.md
+Hermes Agent marketplace,https://github.com/NousResearch/hermes-agent,https://github.com/NousResearch/hermes-agent/pull/171567,submitted-pending,free,2026-12-17,PR open; plugins/polarrank passes hermes plugins validate
+Vercel skills.sh,https://skills.sh,,submitted-pending,free,2026-12-17,Listing is driven by installs (npx skills add PolarRank/agent). No form exists; appears after real installs
+LobeHub,https://lobehub.com/mcp,,blocked,free,2026-12-17,"lhm.plugin.json ready in repo. Antoine: npx @lobehub/market-cli login, then publish"
+MCP Servers (mcpservers.org),https://mcpservers.org/submit,,submitted-pending,free,2026-12-17,Free plan submitted with antoine@polarrank.ai; review within 2 weeks. Optional premium $39
+manufact MCP leaderboard,https://manufact.com,,blocked,free,2026-12-17,Score my MCP needs a Polar Rank OAuth sign-in during the scan. Antoine: run the scan signed in
+MCP Market,https://mcpmarket.com/submit,,paid-needs-approval,$29 one-time,2026-12-17,Submit form only offers the paid listing; free path is their GitHub crawl of PolarRank/agent
+AIBase,https://mcp.aibase.com/submit,,blocked,free,2026-12-17,"Login required. Antoine: sign in, submit remote URL https://polarrank.ai/api/mcp and repo"
+Docker MCP Catalog,https://github.com/docker/mcp-registry,,n/a,free,2026-12-17,docker/mcp-registry is archived (read-only); PR impossible. Dockerfile kept in repo for when a new path opens
+Meta Muse connectors,https://muse.meta.com,,blocked,free,2026-12-17,Requires Persona identity verification by Antoine; use draft #6 copy
+Cursor Marketplace,https://cursor.com/marketplace/publish,,blocked,free,2026-12-17,"Antoine: sign in at cursor.com/marketplace/publish (or grok.com/marketplace/submit-a-plugin), attest local testing and accept Publisher Terms. Repo has .cursor-plugin/plugin.json"
+Gemini CLI extensions,https://geminicli.com/extensions,,submitted-pending,free,2026-12-17,gemini-extension.json + topic gemini-cli-extension + release v1.0.0; gallery crawls GitHub
+Kiro Powers,https://kiro.dev,,submitted-pending,free,2026-12-17,Form submitted (thank-you page) as MCP server with repo and config; Add to Kiro badge in README
+mcp.so,https://mcp.so/submit,,paid-needs-approval,$39 one-time,2026-12-17,Remote Server tab; listing is paid
+Grok Bot Directory,https://grok.com/marketplace/submit-a-plugin,,blocked,free,2026-12-17,Form needs Antoine to attest he tested it locally and in the app and to accept the Publisher Terms
+Aldena,https://aldena.ai,,blocked,free,2026-12-17,Email-only submission to support@aldena.ai. Draft #1 in outreach-drafts.md; Antoine sends
+Grok Build Directory,https://grok-build.directory/plugins/new,,blocked,free,2026-12-17,"Antoine: sign in with X/GitHub/Google, submit repo PolarRank/agent (plugin.json, mcp.json, skill ready)"
+Rakazo,https://rakazo.com/plugins/submit/,,submitted-pending,free,2026-12-17,Repo submitted with antoine@polarrank.ai
+awesome-remote-mcp-servers,https://github.com/punkpeye/awesome-remote-mcp-servers,,blocked,free,2026-12-17,Entry staged on antoinersx/awesome-remote-mcp-servers-1 branch add-polar-rank. Maintainers require a polarrank.ai page linking the Glama connector: that link is on /mcp in PR #267. Open the PR once #267 is live (and star the repo)
+awesome-mcp-servers (punkpeye),https://github.com/punkpeye/awesome-mcp-servers,https://github.com/punkpeye/awesome-mcp-servers/pull/23448,submitted-pending,free,2026-12-17,PR open in Marketing; backlink = Glama badge + Try it on Glama section in PolarRank/agent README
+Claude plugin marketplace,https://claude.ai/directory/manage,,blocked,free,2026-12-17,"Antoine: sign in at claude.ai/directory/manage, submit repo PolarRank/agent (.claude-plugin/plugin.json + marketplace.json ready)"
+xAI plugin marketplace,https://github.com/xai-org/plugin-marketplace,https://github.com/xai-org/plugin-marketplace/pull/2782,submitted-pending,free,2026-12-17,"PR open, pinned SHA"
+PulseMCP,https://www.pulsemcp.com,,n/a,free,2026-12-17,"Submissions paused by PulseMCP; it ingests the official registry, where we are live"
+RapidAPI,https://rapidapi.com/provider,,blocked,free,2026-12-17,"openapi.json (OpenAPI 3.1, 14 paths, Redocly valid) ready. Antoine: create provider account, import openapi.json"
+npm CLI/SDK package,https://www.npmjs.com,,blocked,free,2026-12-17,"@polarrank/mcp-server and polarrank CLI built in the repo; names free. Antoine: npm login, create org polarrank, npm publish --access public in mcp-server/ and cli/; add NPM_TOKEN secret for n8n workflow"
+Postman public workspace,https://www.postman.com,,blocked,free,2026-12-17,"Antoine: Postman login, create public workspace Polar Rank, import openapi.json"
+Fern Agent Score,https://buildwithfern.com/agent-score,,blocked,free,2026-12-17,Fern rejected polarrank.ai as a marketing site; needs a docs URL. Submit https://polarrank.ai/mcp once PR #267 is live
+n8n node,https://www.npmjs.com/search?q=n8n-nodes-polarrank,,blocked,free,2026-12-17,"n8n-nodes-polarrank built (build+lint pass). Needs NPM_TOKEN repo secret, then tag n8n-v1.0.0 to publish; then submit for verification in the n8n Creator Portal (Antoine login)"
+Notion Marketplace,https://www.notion.so/integrations,,blocked,free,2026-12-17,Needs a public Notion OAuth integration (not built) and Antoine's Notion developer account
+Make verified app,https://www.make.com/en/integrations,,blocked,free,2026-12-17,"App built in integrations/make (47 files pass schemas). Antoine: Make developer login, import, then request verification"
+Cloudflare EmDash plugin,https://emdash.dev,,blocked,free,2026-12-17,Needs an AT Protocol account (emdash-plugin login) and a real EmDash publishing plugin (not built)
+Linear integration directory,https://linear.app/integrations,,blocked,free,2026-12-17,Linear lists only real OAuth integrations (none yet). Draft #4 ready for when one exists
+Albato,https://albato.com,,blocked,free,2026-12-17,Needs Albato developer account; app can be built from openapi.json
+Pabbly,https://www.pabbly.com/connect/integrations,,blocked,free,2026-12-17,Needs Pabbly Connect developer account; app can be built from openapi.json
+Slack Marketplace,https://api.slack.com/slack-marketplace,,n/a,free,2026-12-17,Hard requirement: app active in 10+ workspaces before review; no Polar Rank Slack app exists
+Sentry integrations,https://sentry.io/integrations,,blocked,free,2026-12-17,Needs a real Sentry integration (publish flow is via Sentry partner review) and Antoine's account
+Supabase Catalogue,https://supabase.com/partners/integrations,,blocked,free,2026-12-17,Partnership-gated. Draft #3 in outreach-drafts.md; Antoine sends
+Basecamp integrations,https://github.com/basecamp/bc-integrations,,blocked,free,2026-12-17,PR needs a real Basecamp API integration plus setup page (none exists)
+Airtable Marketplace,https://airtable.com/marketplace,,blocked,free,2026-12-17,Needs an Airtable Blocks extension (not built) and Antoine's account
+Activepieces piece,https://github.com/activepieces/activepieces,https://github.com/activepieces/activepieces/pull/18451,submitted-pending,free,2026-12-17,Antoine must sign the CLA: https://cla-assistant.io/activepieces/activepieces?pullRequest=18451. Repo auto-closes unsolicited PRs: ask for keep-open label (draft #8)
+Figma Community,https://www.figma.com/community,,blocked,free,2026-12-17,Needs a Figma plugin (not built) and an account with 2FA
+Raycast Store,https://github.com/raycast/extensions,https://github.com/raycast/extensions/pull/35380,submitted-pending,free,2026-12-17,Lint fails on author: Antoine must give his Raycast username (raycast.com profile) and 3-6 screenshots
+Asana app directory,https://asana.com/apps,,blocked,free,2026-12-17,Needs an Asana app (not built) and developer account
+Canva app marketplace,https://www.canva.com/developers,,blocked,free,2026-12-17,Needs a Canva app (not built) and developer account
+Chrome Web Store,https://chrome.google.com/webstore/devconsole,,paid-needs-approval,$5 one-time developer fee,2026-12-17,Zip built by node scripts/build-extension.mjs (PR #269): build/extension/polarrank-chrome.zip
+Edge Add-ons,https://partner.microsoft.com/dashboard/microsoftedge,,blocked,free,2026-12-17,"polarrank-edge.zip built (PR #269). Antoine: Microsoft Partner Center account, upload zip"
+Firefox Add-ons,https://addons.mozilla.org/developers,,blocked,free,2026-12-17,"polarrank-firefox.zip built (PR #269), web-ext lint 0 errors 0 warnings. Antoine: AMO account, upload zip"
+G2,https://www.g2.com,https://www.g2.com/products/polar-rank/reviews,live,free,2026-12-17,"Profile exists but unclaimed (0 reviews, noindex). Antoine: claim with antoine@polarrank.ai; ask real customers for reviews, no incentives"
+Capterra,https://www.g2.com/add_product_requests/new,,blocked,free,2026-12-17,"Capterra/GetApp/Software Advice now onboard vendors through G2. Antoine: claim G2 first, then add product request"
+GetApp,https://www.g2.com/add_product_requests/new,,blocked,free,2026-12-17,Same path as Capterra (G2 vendor account)
+Trustpilot,https://business.trustpilot.com/signup,,blocked,free,2026-12-17,Antoine: free business signup with antoine@polarrank.ai and domain verification
+SourceForge,https://sourceforge.net/software/vendors/new,,blocked,free,2026-12-17,"Antoine: vendor account signup, then free listing"
+Software Advice,https://www.g2.com/add_product_requests/new,,blocked,free,2026-12-17,Same path as Capterra (G2 vendor account)
+AppSumo,https://sell.appsumo.com,,blocked,free,2026-12-17,Free self-submission requires a deal tier at $49 or less; current plans start higher. Needs Antoine's pricing decision
+polarrankreviews.com,https://polarrankreviews.com,,paid-needs-approval,~$10-15/yr domain,2026-12-17,Domain unregistered; reviews-aggregator page per Taras's adaptlypostreviews.com pattern
+Organization schema sameAs,https://polarrank.ai,https://polarrank.ai,live,free,2026-12-17,"Homepage JSON-LD sameAs: GitHub org, PolarRank/agent, G2 (PR #266). Add Glama, registry and each new live listing"
+ChatGPT business hub,https://chatgpt.com/business,,blocked,free,2026-12-17,Antoine: ChatGPT account + Persona ID check
+X Articles,https://x.com,,blocked,free,2026-12-17,Must go through the content-producer pipeline and be posted by Antoine; no posting by agents
+LinkedIn/Threads posts,https://www.linkedin.com,,blocked,free,2026-12-17,"Same: content-producer pipeline, Antoine posts"
+Medium/dev.to/Hashnode blog posts,https://dev.to,,blocked,free,2026-12-17,"Same: content-producer pipeline, Antoine posts. Hashnode links are ugc"
+Indexer for backlinks,https://www.google.com/search?q=backlink+indexer,,blocked,free trial only,2026-12-17,No free unlimited indexer for third-party pages; run a trial once listings above are live
