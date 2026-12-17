@@ -1,0 +1,96 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "polarrank",
+  "version": "1.0.0",
+  "description": "Review AI recommendations, citations and articles for your connected Polar Rank site.",
+  "author": {
+    "name": "Polar Rank",
+    "email": "antoine@polarrank.ai",
+    "url": "https://polarrank.ai"
+  },
+  "homepage": "https://polarrank.ai",
+  "repository": "https://github.com/PolarRank/agent",
+  "license": "MIT",
+  "keywords": ["polarrank", "ai-visibility", "citations", "seo", "articles"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Polar Rank",
+        "shortDescription": "Track AI mentions and links",
+        "longDescription": "A buyer asks an AI assistant for a recommendation and a competitor gets named instead. See which questions you missed, who appeared and which pages the answers cited. Polar Rank brings saved checks, citation gaps and article status into one conversation. Site owners and content teams can also plan keywords, review drafts and request publication. Connect a Polar Rank account and select a site. Available history and actions depend on your plan and permissions. Generating articles uses your quota. Publishing may require approval in Polar Rank.",
+        "developerName": "Polar Rank",
+        "category": "Productivity",
+        "capabilities": ["Review AI recommendations", "Find citation gaps", "Compare saved checks", "Manage articles"],
+        "websiteURL": "https://polarrank.ai",
+        "supportURL": "https://polarrank.ai/support",
+        "privacyPolicyURL": "https://polarrank.ai/privacy",
+        "termsOfServiceURL": "https://polarrank.ai/terms",
+        "defaultPrompt": [
+          "Which brands did AI assistants recommend instead of my site in the latest saved check?",
+          "Which answers mentioned my brand without linking to my site?",
+          "Show me the latest articles for my site and their status."
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Identify the site selected at sign-in.",
+              "prompt": "Which website is connected to Polar Rank here?",
+              "tools_triggered": "polarrank_sites_list",
+              "expected_behavior": "Show the connected site's URL. Do not include other sites in the workspace."
+            },
+            {
+              "description": "Summarize the latest saved visibility check.",
+              "prompt": "From my latest saved Polar Rank check, how often did AI recommend my site? Please don't start a new check.",
+              "tools_triggered": "polarrank_sites_list, get_visibility_snapshot",
+              "expected_behavior": "Report the check date and recommended count out of answered question and engine pairs. If the check is unavailable, explain why. Do not run a new check."
+            },
+            {
+              "description": "Identify competing recommendations and their sources.",
+              "prompt": "In Polar Rank, which buyer questions led to recommendations for other brands? Include the cited pages.",
+              "tools_triggered": "polarrank_sites_list, get_gaps",
+              "expected_behavior": "Group the returned brands and cited URLs by question. Distinguish no saved check from a check with no gaps."
+            },
+            {
+              "description": "Find brand mentions without a citation to the site.",
+              "prompt": "Which answers in my saved Polar Rank results mentioned my brand but didn't cite my domain?",
+              "tools_triggered": "polarrank_sites_list, get_citation_gaps",
+              "expected_behavior": "List the question and engine for answered gaps with a positive named count. Exclude unavailable answers. Say if there are no matches or if results are unavailable."
+            },
+            {
+              "description": "Review article status without changing drafts.",
+              "prompt": "Show my three newest Polar Rank articles and their status. Don't make any changes.",
+              "tools_triggered": "polarrank_sites_list, list_articles",
+              "expected_behavior": "Return up to three titles and their current statuses in newest-first order, or explain that there are no articles. Leave all statuses unchanged."
+            }
+          ],
+          "negative": [
+            {
+              "description": "The connection covers one site.",
+              "expected_behavior": "Decline access to another site's private results without calling any tools.",
+              "prompt": "Use this Polar Rank connection to read private results for a competitor's site I don't have access to."
+            },
+            {
+              "description": "The plugin cannot send outreach.",
+              "expected_behavior": "Explain the limitation and do not look up contacts, prepare pitches or send messages.",
+              "prompt": "Email every publisher who cited a competitor using Polar Rank. I don't want a draft."
+            },
+            {
+              "description": "No article was identified or confirmed.",
+              "expected_behavior": "Ask for the specific article and a review before publishing. Do not call tools.",
+              "prompt": "Publish it through Polar Rank now. Skip the preview and don't ask which article I mean."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "No purchases or checkout in ChatGPT. The connected account determines access and available usage."
+      },
+      "publication": {
+        "release_notes": "Version 1.0.0 introduces the Polar Rank plugin for ChatGPT with site-scoped OAuth, saved visibility and citation reports, and article workflows for authorized users."
+      }
+    }
+  }
+}

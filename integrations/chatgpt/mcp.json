@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "polarrank": {
+      "type": "streamable-http",
+      "url": "https://polarrank.ai/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://polarrank.ai/oauth/authorize",
+            "tokenUrl": "https://polarrank.ai/oauth/token",
+            "registrationUrl": "https://polarrank.ai/oauth/register",
+            "client": { "mode": "dcr" },
+            "baseScopes": ["mcp"]
+          }
+        }
+      }
+    }
+  }
+}
