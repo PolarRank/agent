@@ -1,5 +1,7 @@
 # Polar Rank MCP server
 
+[![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=polarrank&config=%7B%22url%22%3A%22https%3A//polarrank.ai/api/mcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
+
 Your buyers ask ChatGPT, Gemini and Perplexity who to use, and the answer names a competitor. Nothing in your analytics shows it. You only see the deals that never arrive.
 
 With Polar Rank in your agent, you see every buyer question you lose, who gets named in your place and which pages the AI cited to pick them. Then Polar Rank's agents write, fact-check and publish the articles that get you named, without leaving Claude, ChatGPT, Cursor or any MCP client.
@@ -103,6 +105,7 @@ All of them call the [Polar Rank REST API](openapi.json) with an API key from [p
 - [Polar Rank](https://polarrank.ai)
 - [Free AI visibility check](https://polarrank.ai/check)
 - [Integrations: WordPress, Shopify, Webflow, Framer, Next.js, GitHub](https://polarrank.ai/integrations)
-- Contact: antoine@polarrank.ai
+- [Privacy policy](https://polarrank.ai/privacy) · [Terms](https://polarrank.ai/terms)
+- Support: antoine@polarrank.ai
 
 MIT licensed.
