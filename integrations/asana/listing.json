@@ -1,0 +1,30 @@
+{
+  "platform": "Asana App Directory",
+  "form": "https://app.asana.com/0/my-apps (Polar Rank › Submit for review)",
+  "app_name": "Polar Rank",
+  "short_description": "Turn articles to review and questions AI gives to a competitor into Asana tasks.",
+  "long_description": "Drafts wait in an inbox while ChatGPT starts recommending a competitor for the questions your buyers ask, and nobody on the team sees either until the traffic is gone. Polar Rank's agents write, fact-check and publish the articles that get your business named in Google and in AI answers. With Polar Rank for Asana:\n\n• Every article ready for review becomes a task in the project you choose, with a link to review it and a one-click Approve link.\n• Every question AI now answers with a competitor becomes a task naming the question and the businesses AI recommends instead, with a link to the fix.\n• You choose which Polar Rank events create tasks, and Polar Rank never edits or deletes anything in Asana.",
+  "category": "Marketing and Design",
+  "company_name": "Polar Rank",
+  "company_url": "https://polarrank.ai",
+  "landing_page_url": "https://github.com/PolarRank/agent/tree/master/integrations/asana",
+  "support_url": "mailto:antoine@polarrank.ai",
+  "privacy_policy_url": "https://polarrank.ai/privacy",
+  "terms_url": "https://polarrank.ai/terms",
+  "setup_instructions": "1. Sign in to Polar Rank (https://polarrank.ai) and open Settings › Alerts.\n2. Click Connect Asana and approve Polar Rank.\n3. Back in Polar Rank, choose the project for the tasks and the events that create one, then click Save.\n4. Click Send test: a task appears in the chosen project.\nTo disconnect, click Remove in Polar Rank or revoke Polar Rank in Asana under Settings › Apps.\nReviewer test account: <added by Antoine at submission>",
+  "screencast_url": "<recorded by Antoine after the app exists: connect, pick a project, Send test, the task in Asana>",
+  "distribution": "Any workspace",
+  "oauth": {
+    "redirect_url": "https://polarrank.ai/api/asana/callback",
+    "scopes": {
+      "workspaces:read": "Lists the workspaces the person belongs to, to find their projects.",
+      "projects:read": "Lists projects (not archived) so the owner picks where tasks go.",
+      "tasks:write": "Creates one task per alert in the chosen project. Polar Rank never edits or deletes tasks."
+    }
+  },
+  "assets": {
+    "icon": "assets/icon-512.png",
+    "icon_128": "assets/icon-128.png",
+    "images": ["assets/screenshot-1-connect.png", "assets/screenshot-2-project.png", "assets/screenshot-3-connected.png"]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "platform": "Linear Integration Directory",
+  "form": "https://docs.google.com/forms/d/e/1FAIpQLSdYKtml_JsVv-sXuP4_eiT-l-8K6IaoEQrxdAP_7w-mb1-hSQ/viewform",
+  "email": "antoine@polarrank.ai",
+  "integration_name": "Polar Rank",
+  "category": "Automations",
+  "short_description": "Turn articles to review and questions AI gives to a competitor into Linear issues.",
+  "install_link": "https://github.com/PolarRank/agent/tree/master/integrations/linear",
+  "built_by": "Polar Rank",
+  "website": "https://polarrank.ai",
+  "documentation": "https://polarrank.ai/docs",
+  "contact": "antoine@polarrank.ai",
+  "overview": "Drafts sit unread in an inbox while ChatGPT starts recommending a competitor for the questions your buyers ask, and nobody on the team sees either. With Polar Rank in Linear, both arrive as issues in the team that ships the work, with the links to act on them.",
+  "how_it_works": "Polar Rank's agents write, fact-check and publish articles that get a business named in Google and in AI answers such as ChatGPT, Perplexity and Gemini. When an article is ready for review, Polar Rank creates an issue in the Linear team you chose. The issue carries the article's title, the website it is for, a link to review it in Polar Rank and a signed link that approves it in one click, without logging in.\n\nEvery week Polar Rank asks the AI engines the questions your buyers ask. When AI stops recommending you for one of them and names other businesses instead, Polar Rank creates an issue with the question, the competitors AI now recommends, and a link to the page in Polar Rank that shows what to publish to win it back.\n\nYou choose which events create issues: articles ready for review, questions AI gives to a competitor, articles that went live, improvements ready, publishing failures and the weekly report. Issues are created by the Polar Rank app, not by the person who connected it, and Polar Rank never edits or deletes anything in Linear.",
+  "configure": "Requires a Polar Rank account (https://polarrank.ai). In Polar Rank, open Settings › Alerts (https://polarrank.ai/app/settings?tab=alerts) and click Connect Linear, then approve Polar Rank in Linear. No Linear admin is needed unless your workspace restricts app installs. Back in Polar Rank, pick the team for the issues and the events that create one, click Save, then Send test. To disconnect, click Remove in Polar Rank or revoke Polar Rank in Linear under Settings › Applications.",
+  "agent": "Not applicable: Polar Rank is not a Linear agent (it does not respond to mentions or assignments).",
+  "mcp": {
+    "endpoint": "https://polarrank.ai/api/mcp",
+    "details": "Streamable HTTP. OAuth 2.1 with PKCE and dynamic client registration (https://polarrank.ai/.well-known/oauth-authorization-server); API keys (Authorization: Bearer rp_live_...) also work. Reference: https://polarrank.ai/docs"
+  },
+  "oauth": {
+    "callback_url": "https://polarrank.ai/api/linear/callback",
+    "actor": "app",
+    "scopes": {
+      "read": "Always granted. Lists the workspace's teams for the owner to pick, and reads the workspace name shown in Polar Rank.",
+      "issues:create": "Creates one issue per alert in the chosen team. Polar Rank never edits, moves or deletes issues."
+    }
+  },
+  "assets": {
+    "icon_color": "assets/icon-color-320.png",
+    "icon_monochrome_white": "assets/icon-mono-white-320.png",
+    "showcase": ["assets/showcase-1-connect.png", "assets/showcase-2-team.png", "assets/showcase-3-connected.png"]
+  },
+  "privacy_url": "https://polarrank.ai/privacy",
+  "terms_url": "https://polarrank.ai/terms",
+  "support": "antoine@polarrank.ai"
+}
