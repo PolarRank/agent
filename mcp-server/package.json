@@ -1,0 +1,21 @@
+{
+  "name": "@polarrank/mcp-server",
+  "version": "1.0.0",
+  "description": "Polar Rank MCP server: see who ChatGPT, Gemini and Perplexity name instead of your site, and have Polar Rank write and publish the articles that fix it.",
+  "type": "module",
+  "bin": { "polarrank-mcp": "src/index.mjs" },
+  "main": "src/index.mjs",
+  "files": ["src"],
+  "scripts": { "start": "node src/index.mjs" },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.0"
+  },
+  "keywords": ["mcp", "model-context-protocol", "seo", "ai-seo", "geo", "aeo", "llm-visibility", "chatgpt", "polarrank"],
+  "homepage": "https://polarrank.ai/mcp",
+  "repository": { "type": "git", "url": "git+https://github.com/PolarRank/agent.git", "directory": "mcp-server" },
+  "bugs": { "url": "https://github.com/PolarRank/agent/issues" },
+  "author": { "name": "Polar Rank", "email": "antoine@polarrank.ai", "url": "https://polarrank.ai" },
+  "license": "MIT"
+}

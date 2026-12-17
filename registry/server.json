@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.polarrank/mcp",
+  "title": "Polar Rank",
+  "description": "See if ChatGPT, Gemini and Perplexity name your site, then publish the articles that get you named.",
+  "version": "1.0.0",
+  "websiteUrl": "https://polarrank.ai/mcp",
+  "repository": { "url": "https://github.com/PolarRank/agent", "source": "github" },
+  "remotes": [
+    { "type": "streamable-http", "url": "https://polarrank.ai/api/mcp" }
+  ]
+}

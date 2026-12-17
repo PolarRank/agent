@@ -1,0 +1,12 @@
+{
+  "name": "polarrank",
+  "owner": { "name": "Polar Rank", "email": "antoine@polarrank.ai" },
+  "plugins": [
+    {
+      "name": "polarrank",
+      "source": "./",
+      "description": "Polar Rank MCP connector and skill: AI visibility gaps, articles, approval and publishing.",
+      "strict": true
+    }
+  ]
+}

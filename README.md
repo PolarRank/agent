@@ -1,0 +1,97 @@
+# Polar Rank MCP server
+
+Your buyers ask ChatGPT, Gemini and Perplexity who to use, and the answer names a competitor. Nothing in your analytics shows it. You only see the deals that never arrive.
+
+With Polar Rank in your agent, you see every buyer question you lose, who gets named in your place and which pages the AI cited to pick them. Then Polar Rank's agents write, fact-check and publish the articles that get you named, without leaving Claude, ChatGPT, Cursor or any MCP client.
+
+- Hosted server (OAuth): `https://polarrank.ai/api/mcp`
+- Local stdio server (API key): [`mcp-server/`](mcp-server) in this repo
+- Product: [polarrank.ai](https://polarrank.ai) · MCP docs: [polarrank.ai/mcp](https://polarrank.ai/mcp)
+
+## Connect the hosted server
+
+The hosted server signs you in with OAuth on first use. Any client that supports remote MCP servers can use the URL above.
+
+Claude Code:
+
+```bash
+claude mcp add --transport http polarrank https://polarrank.ai/api/mcp
+```
+
+Claude.ai and ChatGPT: add a custom connector with the URL `https://polarrank.ai/api/mcp`.
+
+Cursor (`~/.cursor/mcp.json`) and other JSON-configured clients:
+
+```json
+{
+  "mcpServers": {
+    "polarrank": { "type": "streamable-http", "url": "https://polarrank.ai/api/mcp" }
+  }
+}
+```
+
+Gemini CLI:
+
+```bash
+gemini extensions install https://github.com/PolarRank/agent
+```
+
+Claude Code plugin (connector plus skill):
+
+```bash
+/plugin marketplace add PolarRank/agent
+/plugin install polarrank@polarrank
+```
+
+API keys also work on the hosted server: send `Authorization: Bearer rp_live_...`. Create a key at [polarrank.ai/app/settings](https://polarrank.ai/app/settings).
+
+## Tools
+
+Hosted server (what a key or OAuth grant may call depends on its access level):
+
+| Tool | What it does |
+| --- | --- |
+| `check_ai_visibility` | Asks ChatGPT, Gemini and Perplexity five buyer questions about a site and returns who they recommend instead |
+| `get_gaps` | Questions where AI names others, with the brands named and the pages cited |
+| `get_visibility_snapshot`, `compare_visibility` | Latest saved check and the change since a previous week |
+| `get_citation_gaps`, `list_citation_opportunities` | Answers that never cite your domain, and the lists AI quotes that you are missing from |
+| `prepare_outreach` | Drafts a pitch to one cited list for human review; never sends |
+| `add_keywords`, `set_focus`, `create_articles` | Plan topics and have Polar Rank's agents write articles |
+| `list_articles`, `approve`, `publish` | Review drafts, approve them and publish to the connected site |
+| `get_results`, `list_clients`, `client_report` | Results over time, and agency client reports |
+| `polarrank_*` | Lower-level site, keyword, article, knowledge and integration actions |
+
+Local stdio server (`mcp-server/`): `whoami`, `sites_list`, `sites_get`, `keywords_list`, `keywords_add`, `articles_list`, `articles_get`, `articles_generate`, `articles_approve`, `articles_publish`, `knowledge_add`, `knowledge_list`, `integrations_list`. Each calls the [Polar Rank REST API](https://polarrank.ai/mcp) with your API key.
+
+## Run it locally (stdio)
+
+```bash
+git clone https://github.com/PolarRank/agent && cd agent/mcp-server && npm install
+```
+
+```json
+{
+  "mcpServers": {
+    "polarrank": {
+      "command": "node",
+      "args": ["/path/to/agent/mcp-server/src/index.mjs"],
+      "env": { "POLARRANK_API_KEY": "${POLARRANK_API_KEY}" }
+    }
+  }
+}
+```
+
+Or with Docker: `docker build -t polarrank-mcp . && docker run -i --rm -e POLARRANK_API_KEY polarrank-mcp`.
+
+## Agent skill
+
+[`skills/polarrank/SKILL.md`](skills/polarrank/SKILL.md) tells an agent when to use which tool. Install it with `npx skills add PolarRank/agent` or copy the folder into your agent's skills directory.
+
+## Links
+
+- [Polar Rank](https://polarrank.ai)
+- [Free AI visibility check](https://polarrank.ai/check)
+- [Integrations: WordPress, Shopify, Webflow, Framer, Next.js, GitHub](https://polarrank.ai/integrations)
+- Contact: antoine@polarrank.ai
+
+MIT licensed.

@@ -1,0 +1,11 @@
+{
+  "name": "polarrank",
+  "version": "1.0.0",
+  "description": "See if ChatGPT, Gemini and Perplexity name your site, then publish the articles that get you named.",
+  "contextFileName": "skills/polarrank/SKILL.md",
+  "mcpServers": {
+    "polarrank": {
+      "httpUrl": "https://polarrank.ai/api/mcp"
+    }
+  }
+}
