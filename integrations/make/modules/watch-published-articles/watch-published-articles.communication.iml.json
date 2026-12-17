@@ -1,0 +1,22 @@
+{
+	"url": "/sites/{{parameters.siteId}}/articles",
+	"method": "GET",
+	"qs": {
+		"status": "published"
+	},
+	"response": {
+		"limit": "{{parameters.limit}}",
+		"iterate": "{{body.data.articles}}",
+		"output": {
+			"{{...}}": "{{item}}",
+			"published_at": "{{if(item.published_at, parseDate(item.published_at), item.published_at)}}",
+			"created_at": "{{if(item.created_at, parseDate(item.created_at), item.created_at)}}"
+		},
+		"trigger": {
+			"id": "{{item.id}}",
+			"date": "{{parseDate(item.published_at)}}",
+			"type": "date",
+			"order": "desc"
+		}
+	}
+}

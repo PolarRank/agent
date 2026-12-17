@@ -1,0 +1,16 @@
+{
+	"baseUrl": "https://polarrank.ai/api/v1",
+	"headers": {
+		"authorization": "Bearer {{connection.apiKey}}"
+	},
+	"response": {
+		"error": {
+			"message": "[{{statusCode}}] {{ifempty(body.error, 'Polar Rank API error')}}"
+		}
+	},
+	"log": {
+		"sanitize": [
+			"request.headers.authorization"
+		]
+	}
+}

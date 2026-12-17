@@ -1,0 +1,11 @@
+{
+	"url": "/articles/{{parameters.articleId}}/approve",
+	"method": "POST",
+	"body": {},
+	"response": {
+		"output": {
+			"id": "{{parameters.articleId}}",
+			"result": "{{body.data}}"
+		}
+	}
+}

@@ -1,0 +1,26 @@
+{
+	"id": "3f1c2a8e-7b5d-4c1e-9a2f-6d8e0b4c7a11",
+	"site_id": "9b2e4d6f-1a3c-4e5b-8d7f-0c2a4e6b8d10",
+	"title": "The Best CRM for Small Agencies in 2026",
+	"slug": "best-crm-for-small-agencies",
+	"keyword": "best crm for small agencies",
+	"status": "published",
+	"meta_title": "The Best CRM for Small Agencies in 2026",
+	"meta_description": "We compared 9 CRMs on price, setup time and client reporting.",
+	"cover_image_url": "https://polarrank.ai/og.png",
+	"word_count": 1840,
+	"tags": [
+		"crm",
+		"agencies"
+	],
+	"published_at": "2026-12-01T09:00:00.000Z",
+	"created_at": "2026-11-30T14:12:00.000Z",
+	"publications": [
+		{
+			"integration": "WordPress",
+			"kind": "wordpress",
+			"status": "published",
+			"url": "https://acme.example/blog/best-crm-for-small-agencies"
+		}
+	]
+}

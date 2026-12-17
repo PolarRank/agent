@@ -1,0 +1,21 @@
+{
+  "name": "polarrank-zapier",
+  "version": "1.0.0",
+  "description": "Zapier integration for Polar Rank: have Polar Rank's agents write, fact-check and publish articles that get a business named in Google and ChatGPT.",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "test": "jest --testTimeout 10000",
+    "validate": "zapier-platform validate --without-style"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "zapier-platform-core": "19.4.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nock": "^14.0.0",
+    "zapier-platform-cli": "19.4.0"
+  },
+  "license": "MIT"
+}

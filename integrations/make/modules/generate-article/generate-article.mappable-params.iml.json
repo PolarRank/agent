@@ -1,0 +1,17 @@
+[
+	{
+		"name": "siteId",
+		"type": "select",
+		"label": "Site",
+		"required": true,
+		"options": "rpc://listSites",
+		"help": "The website in your Polar Rank workspace."
+	},
+	{
+		"name": "keyword",
+		"type": "text",
+		"label": "Keyword",
+		"required": true,
+		"help": "Keyword or buyer question to write about, e.g. `best crm for small agencies`. Writing takes a few minutes; use **Get an article** until the status is `review`."
+	}
+]

@@ -1,0 +1,11 @@
+{
+	"url": "/sites",
+	"method": "GET",
+	"response": {
+		"iterate": "{{body.data.sites}}",
+		"output": {
+			"label": "{{item.name}} ({{item.url}})",
+			"value": "{{item.id}}"
+		}
+	}
+}

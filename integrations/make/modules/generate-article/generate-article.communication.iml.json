@@ -1,0 +1,10 @@
+{
+	"url": "/sites/{{parameters.siteId}}/articles/generate",
+	"method": "POST",
+	"body": {
+		"keyword": "{{parameters.keyword}}"
+	},
+	"response": {
+		"output": "{{body.data}}"
+	}
+}

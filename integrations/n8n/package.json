@@ -1,0 +1,57 @@
+{
+	"name": "n8n-nodes-polarrank",
+	"version": "0.1.0",
+	"description": "n8n nodes for Polar Rank: have Polar Rank's agents write, fact-check and publish articles that get a business named in Google and ChatGPT, and trigger workflows when an article is published.",
+	"license": "MIT",
+	"homepage": "https://polarrank.ai",
+	"keywords": [
+		"n8n-community-node-package",
+		"polarrank",
+		"ai-seo",
+		"seo",
+		"geo",
+		"content"
+	],
+	"author": {
+		"name": "Polar Rank",
+		"email": "antoine@polarrank.ai"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/PolarRank/agent.git",
+		"directory": "integrations/n8n"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/PolarRankApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/PolarRank/PolarRank.node.js",
+			"dist/nodes/PolarRankTrigger/PolarRankTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"release-it": "21.2.0",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

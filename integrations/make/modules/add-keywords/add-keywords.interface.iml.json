@@ -1,0 +1,17 @@
+[
+	{
+		"name": "siteId",
+		"type": "text",
+		"label": "Site ID"
+	},
+	{
+		"name": "added",
+		"type": "uinteger",
+		"label": "Keywords added"
+	},
+	{
+		"name": "result",
+		"type": "any",
+		"label": "Result"
+	}
+]

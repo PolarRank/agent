@@ -1,0 +1,13 @@
+{
+  "identifier": "polarrank",
+  "name": "Polar Rank",
+  "version": "1.0.0",
+  "description": "See if ChatGPT, Gemini and Perplexity name your site, then publish the articles that get you named.",
+  "homepage": "https://polarrank.ai/mcp",
+  "repository": "https://github.com/PolarRank/agent",
+  "icon": "https://polarrank.ai/icon-512.png",
+  "author": "Polar Rank",
+  "category": "marketing",
+  "tags": ["seo", "ai-seo", "geo", "chatgpt", "llm-visibility"],
+  "mcp": { "type": "http", "url": "https://polarrank.ai/api/mcp", "auth": "oauth2" }
+}

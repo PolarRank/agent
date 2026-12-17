@@ -1,0 +1,70 @@
+[
+	{
+		"name": "id",
+		"type": "text",
+		"label": "Article ID"
+	},
+	{
+		"name": "site_id",
+		"type": "text",
+		"label": "Site ID"
+	},
+	{
+		"name": "title",
+		"type": "text",
+		"label": "Title"
+	},
+	{
+		"name": "slug",
+		"type": "text",
+		"label": "Slug"
+	},
+	{
+		"name": "keyword",
+		"type": "text",
+		"label": "Keyword"
+	},
+	{
+		"name": "status",
+		"type": "text",
+		"label": "Status"
+	},
+	{
+		"name": "meta_title",
+		"type": "text",
+		"label": "Meta title"
+	},
+	{
+		"name": "meta_description",
+		"type": "text",
+		"label": "Meta description"
+	},
+	{
+		"name": "cover_image_url",
+		"type": "url",
+		"label": "Cover image URL"
+	},
+	{
+		"name": "word_count",
+		"type": "uinteger",
+		"label": "Word count"
+	},
+	{
+		"name": "tags",
+		"type": "array",
+		"label": "Tags",
+		"spec": {
+			"type": "text"
+		}
+	},
+	{
+		"name": "published_at",
+		"type": "date",
+		"label": "Published at"
+	},
+	{
+		"name": "created_at",
+		"type": "date",
+		"label": "Created at"
+	}
+]

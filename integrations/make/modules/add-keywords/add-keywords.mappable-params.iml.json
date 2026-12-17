@@ -1,0 +1,21 @@
+[
+	{
+		"name": "siteId",
+		"type": "select",
+		"label": "Site",
+		"required": true,
+		"options": "rpc://listSites",
+		"help": "The website in your Polar Rank workspace."
+	},
+	{
+		"name": "keywords",
+		"type": "array",
+		"label": "Keywords",
+		"required": true,
+		"spec": {
+			"type": "text",
+			"label": "Keyword"
+		},
+		"help": "Up to 200 keywords."
+	}
+]

@@ -1,0 +1,15 @@
+{
+	"url": "/articles/{{parameters.articleId}}",
+	"method": "GET",
+	"qs": {
+		"include_content": "{{if(parameters.includeContent, 'true', 'false')}}"
+	},
+	"response": {
+		"output": {
+			"{{...}}": "{{body.data.article}}",
+			"publications": "{{body.data.publications}}",
+			"published_at": "{{if(body.data.article.published_at, parseDate(body.data.article.published_at), body.data.article.published_at)}}",
+			"created_at": "{{if(body.data.article.created_at, parseDate(body.data.article.created_at), body.data.article.created_at)}}"
+		}
+	}
+}

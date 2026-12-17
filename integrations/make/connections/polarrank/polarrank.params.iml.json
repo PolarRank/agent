@@ -1,0 +1,9 @@
+[
+	{
+		"name": "apiKey",
+		"type": "password",
+		"label": "API key",
+		"required": true,
+		"help": "Create an API key at https://polarrank.ai/app/settings. It starts with `rp_live_`. The **Publish an article** module needs a key with full access."
+	}
+]

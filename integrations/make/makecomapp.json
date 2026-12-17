@@ -1,0 +1,167 @@
+{
+	"fileVersion": 1,
+	"generalCodeFiles": {
+		"base": "general/base.iml.json",
+		"common": null,
+		"groups": "modules/groups.json",
+		"readme": "general/readme.md"
+	},
+	"components": {
+		"connection": {
+			"polarrank": {
+				"label": "Polar Rank",
+				"connectionType": "basic",
+				"codeFiles": {
+					"communication": "connections/polarrank/polarrank.communication.iml.json",
+					"params": "connections/polarrank/polarrank.params.iml.json",
+					"common": null
+				}
+			}
+		},
+		"webhook": {},
+		"module": {
+			"watchPublishedArticles": {
+				"label": "Watch published articles",
+				"description": "Triggers when Polar Rank publishes a new article for a site.",
+				"moduleType": "trigger",
+				"actionCrud": null,
+				"connection": "polarrank",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/watch-published-articles/watch-published-articles.communication.iml.json",
+					"staticParams": "modules/watch-published-articles/watch-published-articles.static-params.iml.json",
+					"mappableParams": "modules/watch-published-articles/watch-published-articles.mappable-params.iml.json",
+					"interface": "modules/watch-published-articles/watch-published-articles.interface.iml.json",
+					"samples": "modules/watch-published-articles/watch-published-articles.samples.iml.json",
+					"scope": null
+				}
+			},
+			"generateArticle": {
+				"label": "Generate an article",
+				"description": "Polar Rank's agents research, write and fact-check an article for a keyword. Uses one article of the monthly quota.",
+				"moduleType": "action",
+				"actionCrud": "create",
+				"connection": "polarrank",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/generate-article/generate-article.communication.iml.json",
+					"staticParams": "modules/generate-article/generate-article.static-params.iml.json",
+					"mappableParams": "modules/generate-article/generate-article.mappable-params.iml.json",
+					"interface": "modules/generate-article/generate-article.interface.iml.json",
+					"samples": "modules/generate-article/generate-article.samples.iml.json",
+					"scope": null
+				}
+			},
+			"getArticle": {
+				"label": "Get an article",
+				"description": "Gets an article, its status and where it was published.",
+				"moduleType": "action",
+				"actionCrud": "read",
+				"connection": "polarrank",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/get-article/get-article.communication.iml.json",
+					"staticParams": "modules/get-article/get-article.static-params.iml.json",
+					"mappableParams": "modules/get-article/get-article.mappable-params.iml.json",
+					"interface": "modules/get-article/get-article.interface.iml.json",
+					"samples": "modules/get-article/get-article.samples.iml.json",
+					"scope": null
+				}
+			},
+			"addKeywords": {
+				"label": "Add keywords",
+				"description": "Adds keywords to a site's content plan.",
+				"moduleType": "action",
+				"actionCrud": "create",
+				"connection": "polarrank",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/add-keywords/add-keywords.communication.iml.json",
+					"staticParams": "modules/add-keywords/add-keywords.static-params.iml.json",
+					"mappableParams": "modules/add-keywords/add-keywords.mappable-params.iml.json",
+					"interface": "modules/add-keywords/add-keywords.interface.iml.json",
+					"samples": "modules/add-keywords/add-keywords.samples.iml.json",
+					"scope": null
+				}
+			},
+			"saveKnowledge": {
+				"label": "Save knowledge",
+				"description": "Saves a link (page, PDF, YouTube video, podcast) or pasted text. Polar Rank extracts facts its writer uses and never contradicts.",
+				"moduleType": "action",
+				"actionCrud": "create",
+				"connection": "polarrank",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/save-knowledge/save-knowledge.communication.iml.json",
+					"staticParams": "modules/save-knowledge/save-knowledge.static-params.iml.json",
+					"mappableParams": "modules/save-knowledge/save-knowledge.mappable-params.iml.json",
+					"interface": "modules/save-knowledge/save-knowledge.interface.iml.json",
+					"samples": "modules/save-knowledge/save-knowledge.samples.iml.json",
+					"scope": null
+				}
+			},
+			"approveArticle": {
+				"label": "Approve an article",
+				"description": "Approves an article so it publishes on its scheduled day.",
+				"moduleType": "action",
+				"actionCrud": "update",
+				"connection": "polarrank",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/approve-article/approve-article.communication.iml.json",
+					"staticParams": "modules/approve-article/approve-article.static-params.iml.json",
+					"mappableParams": "modules/approve-article/approve-article.mappable-params.iml.json",
+					"interface": "modules/approve-article/approve-article.interface.iml.json",
+					"samples": "modules/approve-article/approve-article.samples.iml.json",
+					"scope": null
+				}
+			},
+			"publishArticle": {
+				"label": "Publish an article",
+				"description": "Publishes an article now to every connected integration (WordPress, Shopify, Webflow, Framer, Next.js, GitHub, webhook) and the hosted blog.",
+				"moduleType": "action",
+				"actionCrud": "update",
+				"connection": "polarrank",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/publish-article/publish-article.communication.iml.json",
+					"staticParams": "modules/publish-article/publish-article.static-params.iml.json",
+					"mappableParams": "modules/publish-article/publish-article.mappable-params.iml.json",
+					"interface": "modules/publish-article/publish-article.interface.iml.json",
+					"samples": "modules/publish-article/publish-article.samples.iml.json",
+					"scope": null
+				}
+			},
+			"makeApiCall": {
+				"label": "Make an API call",
+				"description": "Performs an arbitrary authorized call to the Polar Rank REST API.",
+				"moduleType": "universal",
+				"actionCrud": null,
+				"connection": "polarrank",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/make-api-call/make-api-call.communication.iml.json",
+					"staticParams": "modules/make-api-call/make-api-call.static-params.iml.json",
+					"mappableParams": "modules/make-api-call/make-api-call.mappable-params.iml.json",
+					"interface": "modules/make-api-call/make-api-call.interface.iml.json",
+					"samples": "modules/make-api-call/make-api-call.samples.iml.json",
+					"scope": null
+				}
+			}
+		},
+		"rpc": {
+			"listSites": {
+				"label": "List sites",
+				"connection": "polarrank",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "rpcs/list-sites/list-sites.communication.iml.json",
+					"params": "rpcs/list-sites/list-sites.params.iml.json"
+				}
+			}
+		},
+		"function": {},
+		"endpoint": {}
+	},
+	"origins": []
+}

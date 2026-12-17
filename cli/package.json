@@ -1,0 +1,16 @@
+{
+  "name": "polarrank",
+  "version": "1.0.0",
+  "description": "Polar Rank from the terminal: list sites, have Polar Rank's agents write and fact-check articles, add keywords and knowledge, approve and publish.",
+  "type": "module",
+  "bin": { "polarrank": "bin/polarrank.mjs" },
+  "files": ["bin", "README.md"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node bin/polarrank.mjs --help" },
+  "keywords": ["polarrank", "ai-seo", "seo", "geo", "aeo", "llm-visibility", "chatgpt", "cli", "content"],
+  "homepage": "https://polarrank.ai",
+  "repository": { "type": "git", "url": "git+https://github.com/PolarRank/agent.git", "directory": "cli" },
+  "bugs": { "url": "https://github.com/PolarRank/agent/issues" },
+  "author": { "name": "Polar Rank", "email": "antoine@polarrank.ai", "url": "https://polarrank.ai" },
+  "license": "MIT"
+}

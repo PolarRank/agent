@@ -1,0 +1,12 @@
+[
+	{
+		"name": "article_id",
+		"type": "text",
+		"label": "Article ID"
+	},
+	{
+		"name": "status",
+		"type": "text",
+		"label": "Status"
+	}
+]

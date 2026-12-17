@@ -1,0 +1,25 @@
+[
+	{
+		"label": "Articles",
+		"modules": [
+			"watchPublishedArticles",
+			"generateArticle",
+			"getArticle",
+			"approveArticle",
+			"publishArticle"
+		]
+	},
+	{
+		"label": "Planning",
+		"modules": [
+			"addKeywords",
+			"saveKnowledge"
+		]
+	},
+	{
+		"label": "Other",
+		"modules": [
+			"makeApiCall"
+		]
+	}
+]

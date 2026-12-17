@@ -1,0 +1,16 @@
+[
+	{
+		"name": "articleId",
+		"type": "text",
+		"label": "Article ID",
+		"required": true,
+		"help": "The ID of the article, e.g. from **Watch published articles** or **Generate an article**."
+	},
+	{
+		"name": "includeContent",
+		"type": "boolean",
+		"label": "Include content",
+		"default": false,
+		"help": "Also return the article body as Markdown and HTML."
+	}
+]

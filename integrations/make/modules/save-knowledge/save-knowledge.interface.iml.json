@@ -1,0 +1,12 @@
+[
+	{
+		"name": "knowledge_id",
+		"type": "text",
+		"label": "Knowledge ID"
+	},
+	{
+		"name": "message",
+		"type": "text",
+		"label": "Message"
+	}
+]

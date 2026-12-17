@@ -1,0 +1,12 @@
+{
+	"body": {
+		"ok": true,
+		"data": {
+			"sites": []
+		}
+	},
+	"headers": {
+		"content-type": "application/json"
+	},
+	"statusCode": 200
+}

@@ -1,0 +1,28 @@
+[
+	{
+		"name": "siteId",
+		"type": "select",
+		"label": "Site",
+		"required": true,
+		"options": "rpc://listSites",
+		"help": "The website in your Polar Rank workspace."
+	},
+	{
+		"name": "url",
+		"type": "url",
+		"label": "URL",
+		"help": "A page, PDF, YouTube video or podcast. Fill in URL or Text, not both."
+	},
+	{
+		"name": "text",
+		"type": "text",
+		"label": "Text",
+		"multiline": true,
+		"help": "Pasted text, up to 60,000 characters. Fill in URL or Text, not both."
+	},
+	{
+		"name": "title",
+		"type": "text",
+		"label": "Title"
+	}
+]

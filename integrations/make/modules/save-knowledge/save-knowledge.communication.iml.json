@@ -1,0 +1,10 @@
+{
+	"url": "/sites/{{parameters.siteId}}/knowledge",
+	"method": "POST",
+	"body": {
+		"{{...}}": "{{omit(parameters, 'siteId')}}"
+	},
+	"response": {
+		"output": "{{body.data}}"
+	}
+}

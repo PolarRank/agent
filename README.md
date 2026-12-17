@@ -87,6 +87,17 @@ Or with Docker: `docker build -t polarrank-mcp . && docker run -i --rm -e POLARR
 
 [`skills/polarrank/SKILL.md`](skills/polarrank/SKILL.md) tells an agent when to use which tool. Install it with `npx skills add PolarRank/agent` or copy the folder into your agent's skills directory.
 
+## Integrations
+
+| Folder | What it is | Install |
+| --- | --- | --- |
+| [`cli/`](cli) | `polarrank` command-line tool (Node 20+, no dependencies) | `npm install -g polarrank` |
+| [`integrations/n8n/`](integrations/n8n) | n8n community nodes: Polar Rank (sites, articles, keywords, knowledge) and Polar Rank Trigger (new published article) | n8n > Settings > Community Nodes > `n8n-nodes-polarrank` |
+| [`integrations/zapier/`](integrations/zapier) | Zapier integration: New Published Article trigger, Generate/Approve/Publish Article, Add Keywords, Add Knowledge, Find Article | Zapier App Directory: Polar Rank |
+| [`integrations/make/`](integrations/make) | Make custom app: Watch published articles, Generate/Get/Approve/Publish an article, Add keywords, Save knowledge, Make an API call | Make: Polar Rank app |
+
+All of them call the [Polar Rank REST API](openapi.json) with an API key from [polarrank.ai/app/settings](https://polarrank.ai/app/settings).
+
 ## Links
 
 - [Polar Rank](https://polarrank.ai)

@@ -1,0 +1,21 @@
+{
+	"url": "https://polarrank.ai/api/v1/whoami",
+	"method": "GET",
+	"headers": {
+		"authorization": "Bearer {{parameters.apiKey}}"
+	},
+	"response": {
+		"metadata": {
+			"type": "text",
+			"value": "{{body.data.workspace.name}}"
+		},
+		"error": {
+			"message": "[{{statusCode}}] {{ifempty(body.error, 'The API key was not accepted')}}"
+		}
+	},
+	"log": {
+		"sanitize": [
+			"request.headers.authorization"
+		]
+	}
+}

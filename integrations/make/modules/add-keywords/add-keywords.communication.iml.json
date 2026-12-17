@@ -1,0 +1,14 @@
+{
+	"url": "/sites/{{parameters.siteId}}/keywords",
+	"method": "POST",
+	"body": {
+		"keywords": "{{parameters.keywords}}"
+	},
+	"response": {
+		"output": {
+			"siteId": "{{parameters.siteId}}",
+			"added": "{{length(parameters.keywords)}}",
+			"result": "{{body.data}}"
+		}
+	}
+}
