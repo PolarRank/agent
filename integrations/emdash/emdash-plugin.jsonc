@@ -1,0 +1,50 @@
+{
+	"$schema": "./node_modules/@emdash-cms/plugin-cli/schemas/emdash-plugin.schema.json",
+
+	"slug": "polarrank",
+	"name": "Polar Rank",
+	"publisher": "polarrank.ai",
+
+	"license": "MIT",
+	"author": { "name": "Polar Rank", "url": "https://polarrank.ai", "email": "antoine@polarrank.ai" },
+	"security": { "email": "antoine@polarrank.ai" },
+	"description": "Buyers ask ChatGPT who to hire and hear three names. Polar Rank writes the articles that make yours one, and publishes them here.",
+	"keywords": ["seo", "ai search", "content", "publishing", "blog"],
+	"sections": {
+		"description": { "file": "./listing/description.md" },
+		"installation": { "file": "./listing/installation.md" },
+		"security": { "file": "./listing/security.md" },
+	},
+	"repo": "https://github.com/PolarRank/agent",
+
+	// Trust contract.
+	// schema:read     find the chosen collection's title, rich text body and excerpt fields
+	// content:write   create and update the posts Polar Rank sends (implies content:read, for public URLs)
+	// content:publish publish a post when Polar Rank is set to publish, and unpublish one it merged away
+	// No network access: Polar Rank calls this site; the plugin never calls out.
+	"capabilities": ["schema:read", "content:write", "content:publish"],
+	"allowedHosts": [],
+	"storage": {
+		// Polar Rank article id -> the post it became, so retries update instead of duplicating
+		"articles": { "indexes": ["contentId"] },
+	},
+
+	"admin": {
+		"pages": [{ "path": "/settings", "label": "Polar Rank", "icon": "send" }],
+		"settingsSchema": {
+			"signingSecret": { "type": "secret", "label": "Signing secret" },
+			"collection": { "type": "string", "label": "Collection for articles", "default": "posts" },
+		},
+	},
+	"release": {
+		"requires": { "env:emdash": ">=1.8.0" },
+		"artifacts": {
+			"icon": { "file": "./listing/icon.png" },
+			"screenshots": [
+				{ "file": "./listing/screenshots/1-settings.jpg", "lang": "en" },
+				{ "file": "./listing/screenshots/2-post-in-editor.jpg", "lang": "en" },
+				{ "file": "./listing/screenshots/3-post-live.jpg", "lang": "en" },
+			],
+		},
+	},
+}

@@ -1,0 +1,25 @@
+# Checks integrations/emdash (the Polar Rank EmDash plugin) on every PR and push that touches it.
+name: EmDash plugin
+
+on:
+  pull_request:
+    paths: ['integrations/emdash/**', '.github/workflows/emdash-plugin.yml']
+  push:
+    branches: [master]
+    paths: ['integrations/emdash/**', '.github/workflows/emdash-plugin.yml']
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: integrations/emdash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run bundle
