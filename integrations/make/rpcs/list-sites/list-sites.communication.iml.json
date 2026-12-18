@@ -2,6 +2,7 @@
 	"url": "/sites",
 	"method": "GET",
 	"response": {
+		"limit": 500,
 		"iterate": "{{body.data.sites}}",
 		"output": {
 			"label": "{{item.name}} ({{item.url}})",
