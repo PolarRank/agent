@@ -6,7 +6,7 @@ An [Airtable extension](https://airtable.com/developers/extensions) (`@airtable/
 
 | Piece | Where | What it does |
 | --- | --- | --- |
-| Settings | [`frontend/app.tsx`](frontend/app.tsx) | The user pastes a Polar Rank API key, checks it, and picks a website. Key and website are saved in the extension's `globalConfig` (Airtable's storage for extension settings) |
+| Settings | [`frontend/app.tsx`](frontend/app.tsx), [`frontend/settings.ts`](frontend/settings.ts) | Each editor checks their own Polar Rank API key and picks a website. The key stays in React memory for that session. The selected website is shared with the base |
 | Tables | [`frontend/tables.ts`](frontend/tables.ts), [`frontend/schema.ts`](frontend/schema.ts) | Creates `Polar Rank keywords` and `Polar Rank articles` on first sync (or reuses them by saved table ID, so the user can rename them) and re-adds any field that was deleted |
 | Sync | [`frontend/sync.ts`](frontend/sync.ts) | One-way, Polar Rank to Airtable. Upserts by Polar Rank ID, writes only changed cells, in batches of 50; never deletes rows. Published URLs come from `GET /articles/{id}` (up to 40 lookups per sync; the rest follow next sync) |
 | Send keywords | `SendKeywords` in `app.tsx` | Reads a chosen text column (one keyword per cell or line), dedupes, and posts to `POST /sites/{id}/keywords` in chunks of 200. Polar Rank dedupes again on its side |
@@ -23,7 +23,7 @@ An [Airtable extension](https://airtable.com/developers/extensions) (`@airtable/
 cd integrations/airtable
 npm install
 npm run typecheck
-npm test                    # node:test, 8 tests, no network
+npm test                    # node:test, no network
 npm run build               # esbuild production bundle into build/
 npm audit                   # must be 0 for marketplace review
 npx block run               # needs .block/remote.json (see below)
@@ -60,19 +60,27 @@ Paste a Polar Rank API key to start. No account yet? Polar Rank writes, fact-che
 | Create and update records | Writes keywords and articles into those two tables. It never deletes records |
 | Read one chosen table and field | Reads only the column the user picks for "Send keywords" |
 | Network: `polarrank.ai` | Reads websites, keywords, articles and publications; adds keywords. HTTPS only |
-| `globalConfig` | Stores the API key, chosen website and table IDs. The settings screen tells the user that every collaborator of the base can read it, and to make a key for one website they can revoke any time |
+| [`globalConfig`](https://airtable.com/developers/extensions/api/models/GlobalConfig) | Airtable shares the selected website ID and name, table and field IDs, and last sync time with collaborators |
 
-Only collaborators who can edit the base can change the settings or sync; others are told so. No `eval`, no remote code.
+Each editor enters their own key when the extension loads. [Polar Rank API keys](https://polarrank.ai/docs) cover the entire workspace. Choose **Read only** to sync or **Write** to send keywords too. Selecting a website limits what the extension syncs. Collaborators with access to the tables can see the synced data.
+
+If an older version saved a key in this base, revoke it in Polar Rank under Settings → API keys before reconnecting. This version ignores the old shared value and leaves it in place. Treat that key as exposed to base collaborators.
 
 ### Screenshots
 
-[`screenshots/`](screenshots): `1-connect.png`, `2-synced.png`, `3-sent.png`, rendered headless (Playwright, 520x640 @2x) from the extension's real React code with Polar Rank's own website data (`screenshots/polarrank-site.json`, the 8 articles published on polarrank.ai, with their live URLs). Only the Airtable SDK (base, tables, globalConfig) is stubbed; the "Content ideas" table in shot 3 is example input. Airtable asks for 1 to 10 screenshots between 300x500 and 1800 wide; these are 1040x1280.
+[`1-connect.png`](screenshots/1-connect.png), [`2-synced.png`](screenshots/2-synced.png) and [`3-sent.png`](screenshots/3-sent.png) show the extension's React UI rendered locally in headless Playwright at 1040×1280. The harness simulates the Airtable SDK and answers API calls from Polar Rank's own [website export](screenshots/polarrank-site.json). The “Content ideas” table is sample input.
 
-Rebuild: `node screenshots/build.mjs && node screenshots/shoot.mjs`.
+To reproduce the screenshots with Playwright and Chromium installed, run
+
+```bash
+node screenshots/build.mjs
+printf '%s\n' '<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="harness.css"><div id="root"></div><script src="harness.js"></script>' > screenshots/out/index.html
+node screenshots/shoot.mjs
+```
 
 ### Reviewer instructions
 
-1. Open the example base, add the extension, open its settings (gear), paste the reviewer API key, **Check key**, pick the website, **Save**.
+1. Open an editable copy of the example base and add the extension. Paste the reviewer key, choose **Check key**, pick the demo website and select **Save**. Reloading prompts for the key again.
 2. **Sync now**: two tables appear, `Polar Rank keywords` and `Polar Rank articles`, filled from the website.
 3. In "Send keywords", pick the `Content ideas` table and its `Topic` field, **Send keywords**. The message shows how many Polar Rank added.
 
@@ -89,5 +97,5 @@ These need Antoine's Airtable and Polar Rank accounts, so no agent did them.
    npx block run                                # then "Edit extension" in Airtable, URL https://localhost:9000
    ```
 3. **Release to the base.** `npm run release` (`block release`), and check sync and send in the real base. Retake the screenshots from it if you prefer real-Airtable chrome.
-4. **Reviewer material.** Create a Polar Rank API key for one test website (Polar Rank > Settings > API keys). Share the demo base read-only and copy its share link. Record a short walkthrough (settings, sync, send).
-5. **Submit.** `npm run submit` (`block submit`), then fill in Airtable's marketplace form with the listing table above, the icon, the screenshots, the reviewer instructions with the test key, the walkthrough video, the base share link, and the external service `https://polarrank.ai/api/v1`.
+4. **Reviewer material.** Use an isolated Polar Rank workspace with demo data only. Create a temporary **Write** key for the reviewer under Settings → API keys. Share the demo base read-only and copy its share link. Keep the key out of the base, screenshots and walkthrough. Revoke it after review.
+5. **Submit.** `npm run submit` (`block submit`), then fill in Airtable's marketplace form with the listing table above, the icon, the screenshots, the reviewer instructions, the walkthrough video, the base share link, and the external service `https://polarrank.ai/api/v1`. Provide the temporary key only through a private channel for reviewers.
