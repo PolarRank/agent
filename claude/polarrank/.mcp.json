@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "polarrank": {
+      "type": "http",
+      "url": "https://polarrank.ai/api/mcp"
+    }
+  }
+}
