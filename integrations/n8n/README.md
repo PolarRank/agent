@@ -48,30 +48,27 @@ npm run dev     # n8n with this package loaded, http://localhost:5678
 
 ## Publishing (maintainers)
 
-n8n only accepts community nodes published from GitHub Actions with an npm provenance attestation (since May 1, 2026), so the release runs in CI: [`.github/workflows/publish-n8n.yml`](../../.github/workflows/publish-n8n.yml).
+n8n requires GitHub Actions provenance for verification. The [release workflow](https://github.com/PolarRank/agent/blob/master/.github/workflows/publish-n8n.yml) runs `npm run release` in Actions. The n8n CLI lints, builds and publishes with provenance. Pull requests run an offline dry run without publishing credentials.
 
-One-time setup:
+For the first release, create a short-lived npm granular token that can create this package and bypass 2FA for automated publishing. Store it in the `NPM_TOKEN` Actions secret in `PolarRank/agent`. Revoke the token and delete the secret after publication.
 
-1. On npmjs.com (Polar Rank account) create a Granular Access Token with publish rights and add it to `PolarRank/agent` as the Actions secret `NPM_TOKEN` (GitHub > Settings > Secrets and variables > Actions). The first publish needs it because npm Trusted Publishing can only be set up on a package that exists.
-2. After the first publish, optionally switch to tokenless publishing: npmjs.com > `n8n-nodes-polarrank` > Settings > Trusted Publishers > GitHub Actions, owner `PolarRank`, repository `agent`, workflow `publish-n8n.yml`; then delete the `NPM_TOKEN` secret.
-
-Each release:
+Tag the merged commit from the repository root. The initial version is `0.1.0`.
 
 ```bash
-cd integrations/n8n
-npm install && npm run lint && npm run build      # must pass locally
-npm version patch --no-git-tag-version              # or set "version" by hand; add a CHANGELOG.md entry
-cd ../.. && git commit -am "n8n-nodes-polarrank vX.Y.Z"
-git tag n8n-vX.Y.Z && git push origin main n8n-vX.Y.Z   # the tag must equal n8n-v + package.json version
+git fetch origin master &&
+  git tag n8n-v0.1.0 origin/master &&
+  git push origin refs/tags/n8n-v0.1.0
 ```
 
-The workflow lints, builds and runs `npm publish --provenance --access public`. Check the package page on npmjs.com shows the provenance badge.
+Check the package page on npmjs.com for the provenance badge and run `npx --ignore-scripts @n8n/scan-community-package n8n-nodes-polarrank`.
+
+For later releases, run `npm version patch --no-git-tag-version` in `integrations/n8n`, update the changelog and merge the changes into `master`. Use the new version in the tag. Before the next release, [configure a trusted publisher](https://docs.npmjs.com/trusted-publishers/) in npm for GitHub Actions with owner `PolarRank`, repository `agent` and workflow `publish-n8n.yml`. The first publish using that configuration must succeed within 48 hours.
 
 Submit for verification (once, after the first publish): sign in at the [n8n Creator Portal](https://creators.n8n.io/nodes) and submit `n8n-nodes-polarrank`. n8n reviews it against the [verification requirements](https://docs.n8n.io/integrations/creating-nodes/deploy/submit-community-nodes/): MIT license, no runtime dependencies, `n8n-node lint` passing, n8n UX guidelines, README with usage. Once verified, the nodes show in the n8n nodes panel, n8n Cloud included.
 
 ## Resources
 
-- [Polar Rank REST API (OpenAPI)](https://github.com/PolarRank/agent/blob/main/openapi.json)
+- [Polar Rank REST API (OpenAPI)](https://github.com/PolarRank/agent/blob/master/openapi.json)
 - [n8n community nodes documentation](https://docs.n8n.io/integrations/#community-nodes)
 
 ## License

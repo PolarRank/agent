@@ -6,34 +6,55 @@
 #      owner PolarRank, repository agent, workflow publish-n8n.yml (works once the package exists on npm), or
 #   B) a Granular Access Token with publish rights stored as the NPM_TOKEN repository secret (needed for the first publish).
 #
-# Release: bump "version" in integrations/n8n/package.json, commit, then
-#   git tag n8n-v0.1.0 && git push origin n8n-v0.1.0
+# Tag the merged commit as n8n-v<package version>. See integrations/n8n/README.md.
 name: Publish n8n nodes
 
 on:
+  pull_request:
+    paths: ['integrations/n8n/**', '.github/workflows/publish-n8n.yml']
   push:
     tags: ['n8n-v*.*.*']
 
+defaults:
+  run:
+    working-directory: integrations/n8n
+
 jobs:
+  verify:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+      - run: npm ci
+      - name: Test the n8n release without publishing
+        run: npm run release
+        env:
+          NPM_CONFIG_DRY_RUN: 'true'
+          NPM_CONFIG_OFFLINE: 'true'
+          NPM_CONFIG_ACCESS: public
+
   publish:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
     runs-on: ubuntu-latest
     permissions:
       id-token: write
       contents: read
-    defaults:
-      run:
-        working-directory: integrations/n8n
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 'lts/*'
           registry-url: 'https://registry.npmjs.org'
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run build
       - name: Check the tag matches package.json
         run: test "n8n-v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
-      - run: npm publish --provenance --access public
+      - run: npm ci
+      # In Actions, n8n runs lint and build, enables its prepublish hook and requests provenance.
+      - run: npm run release
         env:
+          NPM_CONFIG_ACCESS: public
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
