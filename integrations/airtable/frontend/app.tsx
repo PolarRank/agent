@@ -3,7 +3,8 @@ import {useCallback, useEffect, useState} from 'react';
 import type {Site} from './api';
 import {ApiError, PolarRank} from './api';
 import {ARTICLES, KEYWORDS} from './schema';
-import type {BaseLike, SavedTable} from './tables';
+import {sharedSettings} from './settings';
+import type {BaseLike} from './tables';
 import {ensureTable} from './tables';
 import {keywordsFromCells, syncArticles, syncKeywords} from './sync';
 
@@ -20,57 +21,51 @@ const TEXT_TYPES = new Set([
     'multipleLookupValues',
 ]);
 
-type Saved = {keywords?: SavedTable; articles?: SavedTable};
-
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 export function App() {
-    const base = useBase();
     const config = useGlobalConfig();
-    useSession(); // re-render when the user's permission level changes
+    const {currentUser} = useSession();
+    if (!config.hasPermissionToSet()) {
+        return (
+            <div className="pr-page">
+                <h1 className="pr-title">Polar Rank</h1>
+                <p className="pr-text">You need edit access to this base to connect Polar Rank.</p>
+            </div>
+        );
+    }
+    // Discard both the active key and any unfinished input on an Airtable account change.
+    return <Connection key={currentUser?.id} {...sharedSettings(config)} />;
+}
+
+function Connection({saveSite, ...settings}: ReturnType<typeof sharedSettings>) {
+    const base = useBase();
+    const [connection, setConnection] = useState<{key: string; siteId: string} | null>(null);
     const [settingsOpen, setSettingsOpen] = useState(false);
     useSettingsButton(() => setSettingsOpen(open => !open));
 
-    const apiKey = (config.get('apiKey') as string | undefined) ?? '';
-    const siteId = (config.get('siteId') as string | undefined) ?? '';
-    const canEdit = config.hasPermissionToSet();
+    // A collaborator can change the shared website while this session is open.
+    const apiKey = connection?.siteId === settings.siteId ? connection.key : '';
 
-    if (settingsOpen || !apiKey || !siteId) {
+    if (settingsOpen || !apiKey) {
         return (
             <Settings
-                canEdit={canEdit}
                 initialKey={apiKey}
-                initialSite={siteId}
+                initialSite={settings.siteId}
                 onSave={async (key, site) => {
-                    await config.setPathsAsync([
-                        {path: ['apiKey'], value: key},
-                        {path: ['siteId'], value: site.id},
-                        {path: ['siteName'], value: site.name || site.url},
-                    ]);
+                    await saveSite(site);
+                    setConnection({key, siteId: site.id});
                     setSettingsOpen(false);
                 }}
-                onCancel={apiKey && siteId ? () => setSettingsOpen(false) : undefined}
+                onCancel={apiKey ? () => setSettingsOpen(false) : undefined}
             />
         );
     }
 
-    return (
-        <Main
-            api={new PolarRank(apiKey)}
-            siteId={siteId}
-            siteName={(config.get('siteName') as string | undefined) ?? ''}
-            base={base}
-            saved={(config.get('tables') as Saved | undefined) ?? {}}
-            canEdit={canEdit}
-            saveTables={tables => config.setAsync('tables', tables)}
-            lastSync={(config.get('lastSync') as string | undefined) ?? null}
-            setLastSync={iso => config.setAsync('lastSync', iso)}
-        />
-    );
+    return <Main api={new PolarRank(apiKey)} base={base} {...settings} />;
 }
 
 function Settings(props: {
-    canEdit: boolean;
     initialKey: string;
     initialSite: string;
     onSave: (key: string, site: Site) => Promise<void>;
@@ -111,40 +106,35 @@ function Settings(props: {
         }
     };
 
-    if (!props.canEdit) {
-        return (
-            <div className="pr-page">
-                <h1 className="pr-title">Polar Rank</h1>
-                <p className="pr-text">
-                    An editor of this base needs to connect Polar Rank before you can use this extension.
-                </p>
-            </div>
-        );
-    }
-
     return (
         <div className="pr-page">
             <h1 className="pr-title">Connect Polar Rank</h1>
             <p className="pr-text">
-                Paste a Polar Rank API key. Create one in Polar Rank under Settings, API keys, with
-                &ldquo;write&rdquo; access so this extension can send keywords.{' '}
+                Create a key in Polar Rank under Settings → API keys. Choose Read only to sync or Write
+                to send keywords too.{' '}
                 <a href={KEYS_URL} target="_blank" rel="noopener noreferrer">
                     Open Polar Rank settings
                 </a>
             </p>
             <p className="pr-note">
-                The key is saved in this extension&rsquo;s settings, which every collaborator of this base can read.
-                Anyone with the key can read and change the keywords and articles it can reach in Polar Rank, so create one
-                for this website only. You can revoke it any time in Polar Rank.
+                Your key covers the whole Polar Rank workspace. This extension keeps it in memory for
+                this session. Enter it again after a reload. Base collaborators can see the selected
+                website and synced records. Revoke any key saved by an earlier version.
             </p>
             <label className="pr-label" htmlFor="pr-key">
                 API key
             </label>
             <input
                 id="pr-key"
+                type="password"
                 className="pr-input"
                 value={key}
-                onChange={e => setKey(e.target.value)}
+                disabled={busy}
+                onChange={e => {
+                    setKey(e.target.value);
+                    setSites(null);
+                    setError(null);
+                }}
                 placeholder="rp_live_..."
                 autoComplete="off"
                 spellCheck={false}
@@ -190,16 +180,9 @@ function Settings(props: {
     );
 }
 
-type MainProps = {
+type MainProps = Omit<ReturnType<typeof sharedSettings>, 'saveSite'> & {
     api: PolarRank;
-    siteId: string;
-    siteName: string;
     base: ReturnType<typeof useBase>;
-    saved: Saved;
-    canEdit: boolean;
-    saveTables: (t: Saved) => Promise<void>;
-    lastSync: string | null;
-    setLastSync: (iso: string) => Promise<void>;
 };
 
 function Main(p: MainProps) {
@@ -215,14 +198,14 @@ function Main(p: MainProps) {
             const base = p.base as unknown as BaseLike;
             const k = await ensureTable(base, KEYWORDS, p.saved.keywords);
             const a = await ensureTable(base, ARTICLES, p.saved.articles);
-            if (p.canEdit) await p.saveTables({keywords: k.saved, articles: a.saved});
+            await p.saveTables({keywords: k.saved, articles: a.saved});
             for (const t of [k.table, a.table]) {
                 if (!t.hasPermissionToCreateRecords())
                     throw new Error('You need editor access to this base to sync.');
             }
             const kw = await syncKeywords(p.api, p.siteId, k.table, k.saved.fields);
             const ar = await syncArticles(p.api, p.siteId, a.table, a.saved.fields);
-            if (p.canEdit) await p.setLastSync(new Date().toISOString());
+            await p.setLastSync(new Date().toISOString());
             setStatus(
                 `Keywords: ${kw.created} new, ${kw.updated} updated. Articles: ${ar.created} new, ${ar.updated} updated.` +
                     (ar.pendingUrls ? ` ${ar.pendingUrls} published URLs come in on the next sync.` : ''),
