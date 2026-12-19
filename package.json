@@ -1,0 +1,11 @@
+{
+  "name": "@polarrank/skills",
+  "version": "1.0.0",
+  "description": "Polar Rank skills for page reviews, citation comparisons, earned outreach and hosted MCP workflows.",
+  "license": "MIT",
+  "repository": "github:PolarRank/agent",
+  "homepage": "https://polarrank.ai/mcp",
+  "files": ["skills/aeo-page-review/SKILL.md", "skills/citation-gap/SKILL.md", "skills/backlink-brief/SKILL.md", "skills/polarrank/SKILL.md"],
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "publishConfig": { "access": "public" }
+}

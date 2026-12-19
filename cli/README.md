@@ -7,9 +7,10 @@ Node 20 or newer. No dependencies.
 ## Install
 
 ```bash
-npm install -g polarrank
-# or run once without installing
-npx polarrank --help
+git clone https://github.com/PolarRank/agent
+cd agent
+npm install -g ./cli
+polarrank --help
 ```
 
 Create an API key at [polarrank.ai/app/settings](https://polarrank.ai/app/settings), then:
