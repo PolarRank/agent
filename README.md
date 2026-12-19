@@ -52,6 +52,22 @@ Claude Code plugin (connector plus four skills):
 
 API keys also work on the hosted server: send `Authorization: Bearer rp_live_...`. Create a key at [polarrank.ai/app/settings](https://polarrank.ai/app/settings).
 
+## ChatGPT package
+
+Build and verify the [portable plugin](integrations/chatgpt) from the repository root with Python 3.9+ and the standard library. Choose an output directory outside the checkout.
+
+```sh
+output_dir="$(mktemp -d)"
+python3 integrations/chatgpt/build.py "$output_dir"
+python3 integrations/chatgpt/build.py --verify "$output_dir"
+```
+
+Only `polarrank-chatgpt.zip` is for upload. It contains the portable manifest, OAuth server configuration, one site-scoped skill and the [product logo](https://polarrank.ai/icon-512.png) and [composer icon](https://polarrank.ai/favicon.png). The separate `polar-review.json` mirrors the manifest's test cases. Edit cases in the manifest and rebuild to change them.
+
+Before [submission](https://developers.openai.com/plugins/deploy/submission), verify all listing links and domain ownership, complete OAuth and inspect the tool scan. Run each case in a fresh conversation with a dedicated sample site that has a completed visibility check, competing recommendations, mentions without citations and sample articles. Provide reviewer access and a walkthrough URL in the dashboard. Keep credentials out of the repository and package.
+
+The generic Agent Plugins 1.0.0 MCP schema rejects server extensions. This package follows [OpenAI's OAuth format](https://developers.openai.com/plugins/build/plugins), which requires the server's `extensions["com.openai"].auth` object. The builder checks this configuration offline. Only an upload can confirm dashboard acceptance.
+
 ## Tools
 
 Hosted server (what a key or OAuth grant may call depends on its access level):
