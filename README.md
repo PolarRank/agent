@@ -43,7 +43,7 @@ Gemini CLI:
 gemini extensions install https://github.com/PolarRank/agent
 ```
 
-Claude Code plugin (connector plus skill):
+Claude Code plugin (connector plus four skills):
 
 ```bash
 /plugin marketplace add PolarRank/agent
@@ -62,6 +62,9 @@ Hosted server (what a key or OAuth grant may call depends on its access level):
 | `get_gaps` | Questions where AI names others, with the brands named and the pages cited |
 | `get_visibility_snapshot`, `compare_visibility` | Latest saved check and the change since a previous week |
 | `get_citation_gaps`, `list_citation_opportunities` | Answers that never cite your domain, and the lists AI quotes that you are missing from |
+| `find_competitor_backlinks`, `get_backlink_gaps` | Inspect sampled pages and retrieve verified gaps |
+| `discover_outreach`, `get_outreach_queue`, `record_outreach_event`, `get_outreach_status`, `verify_placement` | Research contacts, review drafts, track events and verify placements. Email stays in your own client |
+| `recommend_backlink_plan`, `create_backlink_order`, `list_backlink_orders` | Where enabled, review sponsored options and proofs. Only the site owner can complete checkout in Polar Rank |
 | `prepare_outreach` | Drafts a pitch to one cited list for human review; never sends |
 | `add_keywords`, `set_focus`, `create_articles` | Plan topics and have Polar Rank's agents write articles |
 | `list_articles`, `approve`, `publish` | Review drafts, approve them and publish to the connected site |
@@ -71,6 +74,8 @@ Hosted server (what a key or OAuth grant may call depends on its access level):
 Local stdio server (`mcp-server/`): `whoami`, `sites_list`, `sites_get`, `keywords_list`, `keywords_add`, `articles_list`, `articles_get`, `articles_generate`, `articles_approve`, `articles_publish`, `knowledge_add`, `knowledge_list`, `integrations_list`. Each calls the [Polar Rank REST API](https://polarrank.ai/mcp) with your API key.
 
 ## Run it locally (stdio)
+
+For the hosted tool set over stdio, use `src/hosted.mjs` instead of `src/index.mjs` in the example below. It discovers the tools authorized for the API key, including visibility checks and backlink research. The original entry point retains its REST tool names. After installing the local package, the corresponding commands are `polarrank-mcp-hosted` and `polarrank-mcp`.
 
 ```bash
 git clone https://github.com/PolarRank/agent && cd agent/mcp-server && npm install
@@ -90,15 +95,26 @@ git clone https://github.com/PolarRank/agent && cd agent/mcp-server && npm insta
 
 Or with Docker: `docker build -t polarrank-mcp . && docker run -i --rm -e POLARRANK_API_KEY polarrank-mcp`.
 
-## Agent skill
+## Public skills
 
-[`skills/polarrank/SKILL.md`](skills/polarrank/SKILL.md) tells an agent when to use which tool. Install it with `npx skills add PolarRank/agent` or copy the folder into your agent's skills directory.
+Run `npx skills add PolarRank/agent` and select the skills you want, or copy individual directories from [skills](skills). The first three work with material you provide.
+
+| Skill | Try it |
+| --- | --- |
+| aeo-page-review | “Which sentence answers this buyer question? Rewrite it using only facts from this page.” |
+| citation-gap | “Compare these two answers. Which brands were mentioned and which sites were actually cited?” |
+| backlink-brief | “Check this directory entry and draft a note for its editor. Leave it unsent.” |
+| polarrank | “Compare my saved checks and show one verified competitor backlink.” Requires a connected workspace. |
+
+The skills package contains instructions only. Running `npm pack` in this repository builds the installable archive. No publishing credentials or hosted service code are needed.
+
+To verify a checkout, run `npm ci --prefix mcp-server` and then `npm test` at the repository root. Tests use a simulated MCP endpoint.
 
 ## Integrations
 
 | Folder | What it is | Install |
 | --- | --- | --- |
-| [`cli/`](cli) | `polarrank` command-line tool (Node 20+, no dependencies) | `npm install -g polarrank` |
+| [`cli/`](cli) | `polarrank` command-line tool (Node 20+, no dependencies) | `npm install -g ./cli (from a clone)` |
 | [`integrations/n8n/`](integrations/n8n) | n8n community nodes: Polar Rank (sites, articles, keywords, knowledge) and Polar Rank Trigger (new published article) | n8n > Settings > Community Nodes > `n8n-nodes-polarrank` |
 | [`integrations/zapier/`](integrations/zapier) | Zapier integration: New Published Article trigger, Generate/Approve/Publish Article, Add Keywords, Add Knowledge, Find Article | Zapier App Directory: Polar Rank |
 | [`integrations/linear/`](integrations/linear) | Linear: an issue for each article to review and each question AI gives to a competitor (OAuth app in polarrank.ai) | Linear Integration Directory |

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Polar Rank MCP server: see who ChatGPT, Gemini and Perplexity name instead of your site, and have Polar Rank write and publish the articles that fix it.",
   "type": "module",
-  "bin": { "polarrank-mcp": "src/index.mjs" },
+  "bin": { "polarrank-mcp": "src/index.mjs", "polarrank-mcp-hosted": "src/hosted.mjs" },
   "main": "src/index.mjs",
   "files": ["src"],
   "scripts": { "start": "node src/index.mjs" },
