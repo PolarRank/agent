@@ -70,3 +70,4 @@ X Articles,https://x.com,,blocked,free,2026-12-17,Must go through the content-pr
 LinkedIn/Threads posts,https://www.linkedin.com,,blocked,free,2026-12-17,"Same: content-producer pipeline, Antoine posts"
 Medium/dev.to/Hashnode blog posts,https://dev.to,,blocked,free,2026-12-17,"Same: content-producer pipeline, Antoine posts. Hashnode links are ugc"
 Indexer for backlinks,https://www.google.com/search?q=backlink+indexer,,blocked,free trial only,2026-12-17,No free unlimited indexer for third-party pages; run a trial once listings above are live
+Discord App Directory,https://discord.com/application-directory,,blocked,free,2026-12-24,"Built in PolarRank/agent integrations/discord (tests pass, not deployed). Antoine: follow integrations/discord/NEEDS-ANTOINE.md (create the app, deploy, identity verification, Community support server, Enable Discovery)"

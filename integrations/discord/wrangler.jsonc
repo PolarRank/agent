@@ -1,0 +1,18 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "polarrank-discord",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-01",
+	"workers_dev": true,
+	"preview_urls": false,
+	"observability": { "enabled": true },
+	// Set with `wrangler secret put`; a deploy fails if one is missing. See NEEDS-ANTOINE.md.
+	"secrets": { "required": ["DISCORD_PUBLIC_KEY", "KEY_ENCRYPTION_KEY"] },
+	"durable_objects": {
+		"bindings": [
+			{ "name": "CONNECTIONS", "class_name": "Connection" },
+			{ "name": "CHECK_RUNS", "class_name": "CheckRun" }
+		]
+	},
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["Connection", "CheckRun"] }]
+}

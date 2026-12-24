@@ -1,0 +1,62 @@
+[
+	{
+		"name": "polarrank",
+		"type": 1,
+		"description": "See whether ChatGPT, Gemini and Perplexity recommend a website",
+		"integration_types": [0, 1],
+		"contexts": [0, 1, 2],
+		"options": [
+			{
+				"type": 1,
+				"name": "check",
+				"description": "Which buyer questions AI answers with a website, and who it names instead",
+				"options": [
+					{ "type": 3, "name": "website", "description": "Domain or URL, for example acme.com", "required": true, "max_length": 2048 },
+					{ "type": 5, "name": "share", "description": "Post the answer in the channel (default: only you see it)" }
+				]
+			},
+			{
+				"type": 1,
+				"name": "report",
+				"description": "The latest AI visibility report for a website in your Polar Rank workspace",
+				"options": [
+					{ "type": 3, "name": "site", "description": "Domain or name. Not needed if the workspace has one website", "max_length": 2048 },
+					{ "type": 5, "name": "share", "description": "Post the report in the channel (default: only you see it)" }
+				]
+			},
+			{
+				"type": 1,
+				"name": "connect",
+				"description": "Connect a Polar Rank API key",
+				"options": [
+					{
+						"type": 3,
+						"name": "for",
+						"description": "Who can use this key (default: only you)",
+						"choices": [
+							{ "name": "Only me", "value": "user" },
+							{ "name": "Everyone in this server (needs Manage Server)", "value": "guild" }
+						]
+					}
+				]
+			},
+			{
+				"type": 1,
+				"name": "disconnect",
+				"description": "Delete a stored Polar Rank API key",
+				"options": [
+					{
+						"type": 3,
+						"name": "for",
+						"description": "Which key to delete (default: yours)",
+						"choices": [
+							{ "name": "My key", "value": "user" },
+							{ "name": "This server's key (needs Manage Server)", "value": "guild" }
+						]
+					}
+				]
+			},
+			{ "type": 1, "name": "help", "description": "What Polar Rank does in Discord and how to connect it" }
+		]
+	}
+]
