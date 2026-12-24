@@ -1,0 +1,33 @@
+{
+	"name": "@polarrank/discord-app",
+	"version": "0.1.0",
+	"description": "Polar Rank for Discord: AI visibility checks and reports as slash commands, on a Cloudflare Worker.",
+	"license": "MIT",
+	"homepage": "https://polarrank.ai",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/PolarRank/agent.git",
+		"directory": "integrations/discord"
+	},
+	"private": true,
+	"type": "module",
+	"engines": {
+		"node": ">=22.18"
+	},
+	"scripts": {
+		"dev": "wrangler dev",
+		"typecheck": "tsc --noEmit",
+		"test": "vitest run",
+		"bundle": "wrangler deploy --dry-run --outdir dist",
+		"deploy": "wrangler deploy",
+		"register": "node scripts/register.mjs",
+		"previews": "node scripts/previews.mjs"
+	},
+	"devDependencies": {
+		"@cloudflare/vitest-plugin": "^1.13.2",
+		"@cloudflare/workers-types": "^5.20261217.1",
+		"typescript": "^5.9.3",
+		"vitest": "^5.1.2",
+		"wrangler": "^4.177.0"
+	}
+}

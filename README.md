@@ -122,8 +122,9 @@ To verify a checkout, run `npm ci --prefix mcp-server` and then `npm test` at th
 | [`integrations/make/`](integrations/make) | Make custom app: Watch published articles, Generate/Get/Approve/Publish an article, Add keywords, Save knowledge, Make an API call | Make: Polar Rank app |
 | [`integrations/canva/`](integrations/canva) | Canva app: lists a website's published articles and adds title, description, stats and cover image to the design (Polar Rank OAuth) | Canva Apps Marketplace: Polar Rank |
 | [`integrations/airtable/`](integrations/airtable) | Airtable extension: syncs a website's keywords and articles into two tables, sends keywords from any column | Airtable Marketplace: Polar Rank |
+| [`integrations/discord/`](integrations/discord) | Discord app: `/polarrank` slash commands for AI visibility checks and reports, with your own or your server's API key | Not live yet |
 
-All of them call the [Polar Rank REST API](openapi.json) with an API key from [polarrank.ai/app/settings](https://polarrank.ai/app/settings).
+The Discord app uses the hosted MCP server. The others call the [Polar Rank REST API](openapi.json). They use an API key from [polarrank.ai/app/settings](https://polarrank.ai/app/settings).
 
 ## Links
 
