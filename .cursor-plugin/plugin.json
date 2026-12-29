@@ -9,6 +9,6 @@
   "license": "MIT",
   "logo": "https://polarrank.ai/icon-512.png",
   "keywords": ["seo", "ai-seo", "geo", "aeo", "chatgpt", "llm-visibility"],
-  "mcpServers": "../mcp.json",
-  "skills": "../skills"
+  "mcpServers": "./mcp.json",
+  "skills": "./skills"
 }
